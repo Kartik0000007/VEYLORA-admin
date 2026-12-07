@@ -1,0 +1,709 @@
+/*
+ * VEYLORA Admin — Shared Design Tokens
+ * Dark Editorial palette (dark mode), per VEYLORA design system reference.
+ * All colours, spacing, radii and typography are defined here as CSS custom
+ * properties so every admin page shares a single, consistent visual identity.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Colour palette                                                     */
+/* ------------------------------------------------------------------ */
+:root {
+  /* Surfaces (stepped darks, no pure black) */
+  --ve-background: #101113;
+  --ve-on-background: #F3EFE7;
+  --ve-sidebar: #141518;
+  --ve-on-sidebar: #F3EFE7;
+  --ve-surface: #1A1B1F;
+  --ve-on-surface: #F3EFE7;
+  --ve-surface-elevated: #202126;
+  --ve-on-surface-elevated: #F3EFE7;
+  --ve-surface-hover: #26282E;
+  --ve-on-surface-hover: #F3EFE7;
+
+  /* Muted text and borders */
+  --ve-muted: #96969B;
+  --ve-border: #303136;
+  --ve-border-subtle: #242529;
+
+  /* Primary — champagne gold (primary actions, active nav, featured badges) */
+  --ve-primary: #C8A96E;
+  --ve-on-primary: #141518;
+  --ve-primary-hover: #D6BA82;
+  --ve-on-primary-hover: #141518;
+  --ve-primary-container: #262016;
+  --ve-on-primary-container: #E3C285;
+
+  /* Semantic status colours */
+  --ve-success: #2F855A;
+  --ve-on-success: #FEFEFD;
+  --ve-success-container: #15261E;
+  --ve-on-success-container: #68C194;
+
+  --ve-warning: #B78338;
+  --ve-on-warning: #101113;
+  --ve-warning-container: #282014;
+  --ve-on-warning-container: #E0AF67;
+
+  --ve-error: #A84848;
+  --ve-on-error: #F3EFE7;
+  --ve-error-container: #2A1617;
+  --ve-on-error-container: #E58A8A;
+
+  --ve-neutral-container: #24252A;
+  --ve-on-neutral-container: #C7C6CB;
+
+  /* ------------------------------------------------------------------ */
+  /* Border radius                                                      */
+  /* ------------------------------------------------------------------ */
+  --ve-radius-sm: 4px;
+  --ve-radius: 6px;
+  --ve-radius-md: 8px;
+  --ve-radius-lg: 12px;
+  --ve-radius-xl: 16px;
+  --ve-radius-full: 9999px;
+
+  /* ------------------------------------------------------------------ */
+  /* Spacing (8px base grid)                                            */
+  /* ------------------------------------------------------------------ */
+  --ve-space-xs: 4px;
+  --ve-space-sm: 8px;
+  --ve-space-md: 16px;
+  --ve-space-lg: 24px;
+  --ve-space-xl: 32px;
+  --ve-space-section: 40px;
+  --ve-space-page-margin: 32px;
+
+  /* ------------------------------------------------------------------ */
+  /* Motion                                                             */
+  /* ------------------------------------------------------------------ */
+  --ve-duration-state: 150ms;
+  --ve-duration-surface-enter: 200ms;
+  --ve-duration-surface-exit: 150ms;
+  --ve-ease-state: ease-out;
+  --ve-ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --ve-ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* ------------------------------------------------------------------ */
+  /* Typography scale (Plus Jakarta Sans / Source Code Pro)            */
+  /* ------------------------------------------------------------------ */
+  --ve-font-display: "Plus Jakarta Sans", sans-serif;
+  --ve-font-headline: "Plus Jakarta Sans", sans-serif;
+  --ve-font-title: "Plus Jakarta Sans", sans-serif;
+  --ve-font-body: "Plus Jakarta Sans", sans-serif;
+  --ve-font-label: "Plus Jakarta Sans", sans-serif;
+  --ve-font-mono: "Source Code Pro", monospace;
+
+  --ve-text-display-lg: 36px / 44px;
+  --ve-text-display-lg-mobile: 28px / 34px;
+  --ve-text-headline-lg: 24px / 32px;
+  --ve-text-headline-md: 18px / 26px;
+  --ve-text-title-md: 15px / 22px;
+  --ve-text-body-md: 14px / 22px;
+  --ve-text-body-sm: 13px / 18px;
+  --ve-text-label-lg: 13px / 18px;
+  --ve-text-label-sm: 11px / 16px;
+  --ve-text-mono-sm: 12px / 18px;
+
+  /* Layering (z-index) */
+  --ve-z-sidebar: 40;
+  --ve-z-header: 20;
+  --ve-z-backdrop: 30;
+  --ve-z-modal: 50;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base reset                                                         */
+/* ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  line-height: 1.15;
+  /* Prevent text size change on orientation change */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ve-font-body);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ve-on-background);
+  background: var(--ve-background);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--ve-primary);
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Focus states for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--ve-primary);
+  outline-offset: 2px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}
+
+/* Skip navigation link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  color: var(--ve-on-background);
+  background: var(--ve-primary);
+  padding: 0.5rem 0.75rem;
+  font-family: var(--ve-font-label);
+  font-weight: 600;
+  z-index: 10000;
+}
+
+.skip-link:focus {
+  left: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* Component utility classes (used across every page)                 */
+/* ------------------------------------------------------------------ */
+
+/* Surface cards */
+.ve-card {
+  background: var(--ve-surface);
+  border: 1px solid var(--ve-border);
+  border-radius: var(--ve-radius-md);
+}
+
+/* Elevated surface (popovers, modals, dropdowns) */
+.ve-surface-elevated {
+  background: var(--ve-surface-elevated);
+}
+
+/* Primary button (champagne gold) */
+.ve-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ve-space-sm);
+  padding: 0 var(--ve-space-md);
+  height: 44px;
+  border-radius: var(--ve-radius);
+  background: var(--ve-primary);
+  color: var(--ve-on-primary);
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.2px;
+  transition: background-color var(--ve-duration-state) var(--ve-ease-state),
+    color var(--ve-duration-state) var(--ve-ease-state);
+  white-space: nowrap;
+}
+
+.ve-btn-primary:hover {
+  background: var(--ve-primary-hover);
+}
+
+.ve-btn-primary:focus-visible {
+  box-shadow: 0 0 0 2px var(--ve-primary);
+}
+
+/* Secondary / ghost button */
+.ve-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ve-space-sm);
+  padding: 0 var(--ve-space-md);
+  height: 44px;
+  border-radius: var(--ve-radius);
+  border: 1px solid var(--ve-border);
+  background: var(--ve-surface-elevated);
+  color: var(--ve-on-surface);
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.2px;
+  transition: border-color var(--ve-duration-state) var(--ve-ease-state),
+    background-color var(--ve-duration-state) var(--ve-ease-state),
+    color var(--ve-duration-state) var(--ve-ease-state);
+  white-space: nowrap;
+}
+
+.ve-btn:hover {
+  border-color: var(--ve-primary);
+  background: var(--ve-surface-hover);
+}
+
+/* Danger button */
+.ve-btn-danger {
+  height: 44px;
+  border-radius: var(--ve-radius);
+  background: var(--ve-error);
+  color: var(--ve-on-error);
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.2px;
+  padding: 0 var(--ve-space-md);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ve-space-sm);
+  white-space: nowrap;
+}
+
+.ve-btn-danger:hover {
+  opacity: 0.9;
+}
+
+/* Icon button */
+.ve-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ve-radius);
+  color: var(--ve-muted);
+  background: transparent;
+  transition: color var(--ve-duration-state) var(--ve-ease-state),
+    background-color var(--ve-duration-state) var(--ve-ease-state);
+}
+
+.ve-btn-icon:hover {
+  color: var(--ve-on-surface);
+  background: var(--ve-surface-hover);
+}
+
+/* Form input */
+.ve-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--ve-space-md);
+  border-radius: var(--ve-radius);
+  border: 1px solid var(--ve-border);
+  background: var(--ve-surface-elevated);
+  color: var(--ve-on-surface);
+  font-family: var(--ve-font-body);
+  font-size: 14px;
+  line-height: 22px;
+  transition: border-color var(--ve-duration-state) var(--ve-ease-state),
+    box-shadow var(--ve-duration-state) var(--ve-ease-state);
+}
+
+.ve-input:focus {
+  border-color: var(--ve-primary);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ve-primary);
+}
+
+.ve-input::placeholder {
+  color: var(--ve-muted);
+}
+
+.ve-input.error,
+.ve-input[aria-invalid="true"] {
+  border-color: var(--ve-error);
+  box-shadow: 0 0 0 1px var(--ve-error);
+}
+
+/* Select */
+.ve-select {
+  width: 100%;
+  height: 44px;
+  padding: 0 var(--ve-space-md);
+  border-radius: var(--ve-radius);
+  border: 1px solid var(--ve-border);
+  background: var(--ve-surface-elevated);
+  color: var(--ve-on-surface);
+  font-family: var(--ve-font-body);
+  font-size: 14px;
+  line-height: 22px;
+  appearance: none;
+  transition: border-color var(--ve-duration-state) var(--ve-ease-state);
+}
+
+.ve-select:focus {
+  border-color: var(--ve-primary);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ve-primary);
+}
+
+/* Textarea */
+.ve-textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: var(--ve-space-md);
+  border-radius: var(--ve-radius);
+  border: 1px solid var(--ve-border);
+  background: var(--ve-surface-elevated);
+  color: var(--ve-on-surface);
+  font-family: var(--ve-font-body);
+  font-size: 14px;
+  line-height: 22px;
+  resize: vertical;
+  transition: border-color var(--ve-duration-state) var(--ve-ease-state);
+}
+
+.ve-textarea:focus {
+  border-color: var(--ve-primary);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ve-primary);
+}
+
+/* Checkbox */
+.ve-checkbox {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--ve-radius-sm);
+  border: 1px solid var(--ve-border);
+  background: var(--ve-surface-elevated);
+  accent-color: var(--ve-primary);
+  cursor: pointer;
+}
+
+/* Label */
+.ve-label {
+  display: block;
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--ve-on-surface);
+  margin-bottom: var(--ve-space-xs);
+}
+
+/* Helper text */
+.ve-helper {
+  font-family: var(--ve-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ve-muted);
+  margin-top: var(--ve-space-xs);
+}
+
+/* Error message */
+.ve-error-msg {
+  font-family: var(--ve-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ve-on-error-container);
+  background: var(--ve-error-container);
+  border: 1px solid var(--ve-error);
+  border-radius: var(--ve-radius-sm);
+  padding: var(--ve-space-sm) var(--ve-space-md);
+  margin-top: var(--ve-space-xs);
+  display: none;
+}
+
+.ve-error-msg.visible {
+  display: block;
+}
+
+/* Badge / pill */
+.ve-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ve-space-xs);
+  padding: 2px 8px;
+  border-radius: var(--ve-radius-full);
+  font-family: var(--ve-font-label);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.ve-badge--success {
+  background: var(--ve-success-container);
+  color: var(--ve-on-success-container);
+}
+
+.ve-badge--warning {
+  background: var(--ve-warning-container);
+  color: var(--ve-on-warning-container);
+}
+
+.ve-badge--error {
+  background: var(--ve-error-container);
+  color: var(--ve-on-error-container);
+}
+
+.ve-badge--neutral {
+  background: var(--ve-neutral-container);
+  color: var(--ve-on-neutral-container);
+}
+
+.ve-badge--primary {
+  background: var(--ve-primary-container);
+  color: var(--ve-on-primary-container);
+}
+
+/* Table */
+.ve-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--ve-surface);
+}
+
+.ve-table th {
+  text-align: left;
+  font-family: var(--ve-font-label);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--ve-muted);
+  padding: 16px;
+  border-bottom: 1px solid var(--ve-border);
+  vertical-align: bottom;
+}
+
+.ve-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--ve-border-subtle);
+  color: var(--ve-on-surface);
+  vertical-align: middle;
+}
+
+.ve-table tbody tr {
+  transition: background-color var(--ve-duration-state) var(--ve-ease-state);
+}
+
+.ve-table tbody tr:hover {
+  background-color: var(--ve-surface-hover);
+}
+
+/* Alert banners */
+.ve-alert {
+  display: flex;
+  align-items: center;
+  gap: var(--ve-space-sm);
+  padding: 14px 16px;
+  border-radius: var(--ve-radius);
+  border: 1px solid transparent;
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+}
+
+.ve-alert--success {
+  background: var(--ve-success-container);
+  color: var(--ve-on-success-container);
+  border-color: var(--ve-success);
+}
+
+.ve-alert--error {
+  background: var(--ve-error-container);
+  color: var(--ve-on-error-container);
+  border-color: var(--ve-error);
+}
+
+.ve-alert--warning {
+  background: var(--ve-warning-container);
+  color: var(--ve-on-warning-container);
+  border-color: var(--ve-warning);
+}
+
+.ve-alert .material-symbols-outlined {
+  flex-shrink: 0;
+}
+
+/* Dialog / modal */
+.ve-dialog {
+  background: var(--ve-surface-elevated);
+  border: 1px solid var(--ve-border);
+  border-radius: var(--ve-radius-lg);
+  color: var(--ve-on-surface-elevated);
+}
+
+.ve-dialog header {
+  display: flex;
+  align-items: center;
+  gap: var(--ve-space-sm);
+  margin-bottom: var(--ve-space-sm);
+}
+
+.ve-dialog .ve-dialog-title {
+  font-family: var(--ve-font-headline);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  color: var(--ve-on-surface);
+}
+
+.ve-dialog .ve-dialog-desc {
+  font-family: var(--ve-font-body);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ve-muted);
+  margin-bottom: var(--ve-space-lg);
+}
+
+.ve-dialog footer {
+  display: flex;
+  align-items: center;
+  gap: var(--ve-space-sm);
+  justify-content: flex-end;
+}
+
+/* Typography helpers */
+.ve-text-display-lg {
+  font-family: var(--ve-font-display);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.ve-text-headline-md {
+  font-family: var(--ve-font-headline);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+
+.ve-text-title-md {
+  font-family: var(--ve-font-title);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.ve-text-body-md {
+  font-family: var(--ve-font-body);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
+.ve-text-body-sm {
+  font-family: var(--ve-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.ve-text-label-lg {
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.ve-text-label-sm {
+  font-family: var(--ve-font-label);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+.ve-text-mono-sm {
+  font-family: var(--ve-font-mono);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.text-on-surface {
+  color: var(--ve-on-surface) !important;
+}
+
+.text-muted {
+  color: var(--ve-muted) !important;
+}
+
+.text-primary {
+  color: var(--ve-primary) !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Layout helpers */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.justify-end { justify-content: flex-end; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+
+.mt-1 { margin-top: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+
+.hidden { display: none !important; }

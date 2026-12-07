@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add &amp; Edit Product — VEYLORA Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101113', 'on-background': '#F3EFE7',
+        'sidebar': '#141518', 'on-sidebar': '#F3EFE7',
+        'surface': '#1A1B1F', 'on-surface': '#F3EFE7',
+        'surface-elevated': '#202126', 'on-surface-elevated': '#F3EFE7',
+        'surface-hover': '#26282E', 'on-surface-hover': '#F3EFE7',
+        'muted': '#96969B', 'border': '#303136', 'border-subtle': '#242529',
+        'primary': '#C8A96E', 'on-primary': '#141518', 'primary-hover': '#D6BA82',
+        'on-primary-hover': '#141518', 'primary-container': '#262016', 'on-primary-container': '#E3C285',
+        'success': '#2F855A', 'on-success': '#FEFEFD', 'success-container': '#15261E', 'on-success-container': '#68C194',
+        'warning': '#B78338', 'on-warning': '#101113', 'warning-container': '#282014', 'on-warning-container': '#E0AF67',
+        'error': '#A84848', 'on-error': '#F3EFE7', 'error-container': '#2A1617', 'on-error-container': '#E58A8A',
+        'neutral-container': '#24252A', 'on-neutral-container': '#C7C6CB',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '6px', 'md': '8px', 'lg': '12px', 'xl': '16px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '40px', 'page-margin': '32px' },
+      fontFamily: { 'display': ['"Plus Jakarta Sans"', 'sans-serif'], 'headline': ['"Plus Jakarta Sans"', 'sans-serif'], 'title': ['"Plus Jakarta Sans"', 'sans-serif'], 'body': ['"Plus Jakarta Sans"', 'sans-serif'], 'label': ['"Plus Jakarta Sans"', 'sans-serif'], 'mono': ['"Source Code Pro"', 'monospace'] },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: { 'state-change': '150ms', 'surface-enter': '200ms', 'surface-exit': '150ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out', 'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)', 'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)' },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+  }
+</style>
+<link rel="stylesheet" href="src/css/design-tokens.css"/>
+<link rel="stylesheet" href="src/css/app-shell.css"/>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="mobile-backdrop" class="ve-backdrop" onclick="closeMobileSidebar()"></div>
+
+  <aside id="app-sidebar" class="ve-sidebar">
+    <div class="ve-sidebar-brand">
+      <a href="dashboard.html" class="ve-brand-link">
+        <img src="src/assets/veylora-logo.png" alt="VEYLORA" class="ve-brand-logo"/>
+        <div class="ve-brand-text">
+          <span class="ve-brand-name">VEYLORA</span>
+          <span class="ve-brand-admin">ADMIN</span>
+        </div>
+      </a>
+      <button id="mobile-close-btn" type="button" aria-label="Close navigation" class="ve-mobile-close">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav aria-label="Primary navigation" class="ve-sidebar-nav">
+      <a href="dashboard.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+        <span class="ve-sidebar-label">Overview</span>
+      </a>
+      <a href="products.html" class="ve-sidebar-item ve-sidebar-item--active" aria-current="page">
+        <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+        <span class="ve-sidebar-label">Products</span>
+      </a>
+      <a href="categories.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">category</span>
+        <span class="ve-sidebar-label">Categories</span>
+      </a>
+      <a href="aesthetics.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="ve-sidebar-label">Aesthetics &amp; Collections</span>
+      </a>
+      <a href="settings.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+        <span class="ve-sidebar-label">Settings</span>
+      </a>
+    </nav>
+
+    <div class="ve-sidebar-bottom" id="sidebar-bottom"></div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="ve-header">
+      <div class="ve-header-left">
+        <button id="sidebar-toggle-btn" type="button" aria-label="Toggle sidebar" class="ve-header-toggle">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="ve-breadcrumb">
+          <a href="products.html" class="hover:text-on-surface"><span class="text-body-sm text-muted">Products</span></a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span id="page-title-label" class="font-label text-label-lg text-on-surface">Edit Product</span>
+        </nav>
+      </div>
+      <div class="ve-header-right">
+        <button type="button" aria-label="Notifications" class="ve-header-action">
+          <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+        </button>
+        <a href="account-profile.html" aria-label="Admin profile" class="ve-header-profile" id="header-profile">AM</a>
+      </div>
+    </header>
+
+    <main id="main-content" class="ve-main">
+      <div class="ve-page-header">
+        <div>
+          <h1 id="page-main-title" class="ve-page-title">Add &amp; Edit Product</h1>
+          <p class="ve-page-subtitle">Configure product details, INR pricing, and Amazon.in affiliate metadata.</p>
+        </div>
+        <a href="products.html" class="ve-btn">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span class="font-label text-label-lg">Back to Products</span>
+        </a>
+      </div>
+
+      <!-- Feedback Banners -->
+      <div id="banner-saved" class="hidden rounded border border-success/40 bg-success-container text-on-success-container p-3.5 flex items-center justify-between gap-3" role="status">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg">Product saved to the VEYLORA catalogue.</span>
+        </div>
+        <a href="products.html" class="underline font-label text-label-lg">View Products</a>
+      </div>
+
+      <div id="banner-api-error" class="hidden rounded border border-error/40 bg-error-container text-on-error-container p-3.5 flex items-center gap-2.5" role="alert">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+        <span class="font-label text-label-lg">Unable to save product: the backend API returned an error. Your inputs are preserved.</span>
+      </div>
+
+      <form id="product-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start" novalidate>
+        <input type="hidden" id="field-id"/>
+
+        <!-- Left 8 Columns -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Section A: Basic Information -->
+          <section class="ve-card p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="border-b border-border-subtle pb-3">
+              <h2 class="font-headline text-headline-md text-on-surface">Basic Information</h2>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Product Name <span class="text-error">*</span></span>
+                <input id="field-name" type="text" required
+                  class="ve-input"/>
+                <span id="err-name" class="ve-error-msg">Product name is required.</span>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Product Slug</span>
+                <input id="field-slug" type="text"
+                  class="ve-input font-mono text-mono-sm"/>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Brand <span class="text-error">*</span></span>
+                <input id="field-brand" type="text" required
+                  class="ve-input"/>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Category <span class="text-error">*</span></span>
+                <select id="field-category" class="ve-select" required>
+                  <option value="">Select a category</option>
+                </select>
+                <span id="err-category" class="ve-error-msg">Select a category before publishing.</span>
+              </label>
+            </div>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Product Description</span>
+              <textarea id="field-description" rows="3" class="ve-textarea"></textarea>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Product Image URL <span class="text-error">*</span></span>
+              <input id="field-img-url" type="url" required
+                class="ve-input font-mono text-mono-sm"/>
+              <span id="err-img-url" class="ve-error-msg">Enter a valid HTTPS image URL.</span>
+            </label>
+          </section>
+
+          <!-- Section B: Pricing & Availability -->
+          <section class="ve-card p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="border-b border-border-subtle pb-3">
+              <h2 class="font-headline text-headline-md text-on-surface">Pricing &amp; Availability</h2>
+            </header>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Price (INR) <span class="text-error">*</span></span>
+                <input id="field-price" type="number" min="0" step="0.01" required
+                  class="ve-input tabular-nums"/>
+                <span id="err-price" class="ve-error-msg">Enter a valid price greater than ₹0.</span>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Currency</span>
+                <select class="ve-select" disabled>
+                  <option selected>INR (₹)</option>
+                </select>
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Availability Status</span>
+                <select id="field-availability" class="ve-select">
+                  <option value="In Stock">In Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                  <option value="Limited Stock">Limited Stock</option>
+                </select>
+              </label>
+            </div>
+          </section>
+
+          <!-- Section C: Affiliate Information -->
+          <section class="ve-card p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="border-b border-border-subtle pb-3 flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface">Affiliate Information</h2>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container"><span class="font-label text-label-sm">Amazon.in</span></span>
+            </header>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Amazon.in Product URL <span class="text-error">*</span></span>
+              <input id="field-amazon-url" type="url" required
+                class="ve-input font-mono text-mono-sm"/>
+              <span id="err-amazon-url" class="ve-error-msg">Must be a valid https://www.amazon.in/ product URL.</span>
+            </label>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Tracking Tag</span>
+                <div class="rounded bg-surface-elevated/60 border border-border px-3 py-2 font-mono text-mono-sm text-muted" id="field-tracking-tag">veylora-in-21</div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Outbound Link Preview</span>
+                <div class="rounded bg-surface-elevated/60 border border-border px-3 py-2 font-mono text-mono-sm text-primary truncate flex items-center justify-between gap-2">
+                  <span id="field-link-preview" class="truncate">amazon.in/dp/…</span>
+                  <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">open_in_new</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right 4 Columns -->
+        <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <section class="ve-card p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Image Preview</h2>
+            <div class="aspect-square rounded border border-border bg-surface-elevated overflow-hidden">
+              <img id="image-preview" src="" alt="Product preview" class="w-full h-full object-cover hidden"/>
+              <div id="image-preview-placeholder" class="w-full h-full flex items-center justify-center text-muted">
+                <span class="material-symbols-outlined text-[48px]" aria-hidden="true">image_not_supported</span>
+              </div>
+            </div>
+            <p class="text-body-sm text-muted">1:1 studio aspect ratio · Neutral product imagery only.</p>
+          </section>
+
+          <!-- Section D: Publication Settings -->
+          <section class="ve-card p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Publication Settings</h2>
+            <label class="flex items-center justify-between gap-3 py-2 border-b border-border-subtle cursor-pointer">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Active Status</p>
+                <p class="text-body-sm text-muted">Visible in storefront queries</p>
+              </div>
+              <input id="field-is-active" type="checkbox" checked class="ve-checkbox"/>
+            </label>
+            <label class="flex items-center justify-between gap-3 py-2 border-b border-border-subtle cursor-pointer">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Featured Product</p>
+                <p class="text-body-sm text-muted">Highlight on VEYLORA home</p>
+              </div>
+              <input id="field-is-featured" type="checkbox" class="ve-checkbox"/>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Publication Status</span>
+              <select id="field-published-status" class="ve-select">
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+              </select>
+            </label>
+          </section>
+
+          <!-- Footer Actions -->
+          <div class="ve-card p-gutter-lg flex flex-col gap-gutter-sm">
+            <button type="submit" class="w-full py-2.5 px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-150 ease-out font-label text-label-lg">
+              <span id="save-btn-label">Save Product</span>
+            </button>
+            <button type="button" id="btn-save-draft" class="w-full py-2.5 px-gutter-md rounded bg-surface-elevated border border-border text-on-surface hover:bg-surface-hover transition-colors duration-150 ease-out font-label text-label-lg">
+              Save as Draft
+            </button>
+            <button type="button" id="btn-cancel" class="w-full py-2 px-gutter-md rounded text-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-150 ease-out font-label text-label-lg">
+              Cancel
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Unsaved Changes Modal -->
+      <dialog id="unsaved-modal" class="ve-dialog" role="alertdialog" aria-labelledby="unsaved-title">
+        <h2 id="unsaved-title" class="font-headline text-headline-md text-on-surface mb-2">Discard unsaved changes?</h2>
+        <p class="text-body-md text-muted mb-gutter-lg">You have unsaved edits to this product. Leaving now will discard them.</p>
+        <footer class="flex items-center justify-end gap-2">
+          <button type="button" id="unsaved-keep" class="px-gutter-md py-2 rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-hover">Keep Editing</button>
+          <a href="products.html" class="px-gutter-md py-2 rounded bg-error text-on-error font-label text-label-lg hover:opacity-90">Discard</a>
+        </footer>
+      </dialog>
+
+    </main>
+  </div>
+
+  <script src="src/js/config.js" data-api-base=""></script>
+  <script src="src/js/api.js"></script>
+  <script src="src/js/auth.js"></script>
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const closeBtn = document.getElementById('mobile-close-btn');
+
+      toggleBtn.addEventListener('click', function () {
+        if (window.innerWidth < 1024) {
+          sidebar.classList.toggle('ve-sidebar--open');
+          backdrop.classList.toggle('hidden');
+        } else {
+          sidebar.classList.toggle('collapsed');
+        }
+      });
+      function closeMobileSidebar() {
+        sidebar.classList.remove('ve-sidebar--open');
+        backdrop.classList.add('hidden');
+      }
+      closeBtn.addEventListener('click', closeMobileSidebar);
+
+      // --- Elements ---
+      const form = document.getElementById('product-form');
+      const fieldId = document.getElementById('field-id');
+      const fieldName = document.getElementById('field-name');
+      const fieldSlug = document.getElementById('field-slug');
+      const fieldBrand = document.getElementById('field-brand');
+      const fieldCategory = document.getElementById('field-category');
+      const fieldDescription = document.getElementById('field-description');
+      const fieldImgUrl = document.getElementById('field-img-url');
+      const fieldPrice = document.getElementById('field-price');
+      const fieldAvailability = document.getElementById('field-availability');
+      const fieldAmazonUrl = document.getElementById('field-amazon-url');
+      const fieldTrackingTag = document.getElementById('field-tracking-tag');
+      const fieldLinkPreview = document.getElementById('field-link-preview');
+      const fieldIsActive = document.getElementById('field-is-active');
+      const fieldIsFeatured = document.getElementById('field-is-featured');
+      const fieldPublishedStatus = document.getElementById('field-published-status');
+      const imagePreview = document.getElementById('image-preview');
+      const imagePlaceholder = document.getElementById('image-preview-placeholder');
+
+      const errEls = {
+        name: document.getElementById('err-name'),
+        category: document.getElementById('err-category'),
+        imgUrl: document.getElementById('err-img-url'),
+        price: document.getElementById('err-price'),
+        amazonUrl: document.getElementById('err-amazon-url'),
+      };
+      const bannerSaved = document.getElementById('banner-saved');
+      const bannerApiError = document.getElementById('banner-api-error');
+      const saveBtnLabel = document.getElementById('save-btn-label');
+
+      let editingId = null;
+      let slugUserEdited = false;
+
+      function escapeHtml(text) {
+        const d = document.createElement('div');
+        d.textContent = text;
+        return d.innerHTML;
+      }
+
+      function showError(id, show) {
+        errEls[id].classList.toggle('visible', !!show);
+      }
+      function clearErrors() {
+        Object.values(errEls).forEach(e => e.classList.remove('visible'));
+      }
+      function setFieldError(input, show) {
+        if (show) {
+          input.classList.add('error');
+          input.setAttribute('aria-invalid', 'true');
+        } else {
+          input.classList.remove('error');
+          input.removeAttribute('aria-invalid');
+        }
+      }
+
+      function showBanner(name) {
+        bannerSaved.classList.add('hidden');
+        bannerApiError.classList.add('hidden');
+        if (name === 'saved') bannerSaved.classList.remove('hidden');
+        if (name === 'api-error') bannerApiError.classList.remove('hidden');
+      }
+
+      function setSaving(saving) {
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = saving;
+        saveBtnLabel.textContent = saving ? 'Saving…' : (editingId ? 'Update Product' : 'Save Product');
+      }
+
+      // --- Auth ---
+      requireAuth().then(renderSidebarProfile).then(init);
+
+      async function renderSidebarProfile() {
+        try {
+          const res = await api.get('/api/auth/me');
+          const user = res && res.user ? res.user : null;
+          if (user) {
+            const initials = (user.name || user.email || 'AM').split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2) || 'AM';
+            const bottom = document.getElementById('sidebar-bottom');
+            bottom.innerHTML = `
+              <a href="account-profile.html" class="ve-sidebar-profile">
+                <span class="ve-avatar">${initials}</span>
+                <div class="ve-profile-info">
+                  <span class="ve-profile-name">${escapeHtml(user.name || user.email)}</span>
+                  <span class="ve-profile-email">${escapeHtml(user.email || '')}</span>
+                </div>
+              </a>
+              <a href="login.html" class="ve-sidebar-logout" onclick="event.preventDefault(); logout();">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span class="ve-sidebar-label">Logout</span>
+              </a>
+            `;
+            document.getElementById('header-profile').textContent = initials;
+          }
+        } catch { /* best effort */ }
+      }
+
+      // --- Load categories ---
+      async function loadCategories() {
+        try {
+          const res = await api.get('/api/categories?active=false');
+          const cats = Array.isArray(res) ? res : (res.categories || []);
+          fieldCategory.innerHTML = '<option value="">Select a category</option>';
+          cats.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = c.name;
+            fieldCategory.appendChild(opt);
+          });
+        } catch (err) {
+          console.error('Failed to load categories:', err);
+        }
+      }
+
+      // --- Init ---
+      async function init() {
+        await loadCategories();
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        document.getElementById('page-main-title').textContent = id ? 'Edit Product' : 'Add Product';
+        document.getElementById('page-title-label').textContent = id ? 'Edit Product' : 'Add Product';
+        if (id) {
+          editingId = id;
+          await loadProduct(id);
+        } else {
+          fieldIsActive.checked = true;
+          fieldIsFeatured.checked = false;
+        }
+
+        // Slug auto-generation
+        fieldName.addEventListener('input', function () {
+          if (!slugUserEdited) {
+            fieldSlug.value = autoSlug(fieldName.value);
+          }
+        });
+        fieldSlug.addEventListener('input', function () {
+          slugUserEdited = true;
+        });
+
+        // Image preview
+        fieldImgUrl.addEventListener('input', function () {
+          const url = fieldImgUrl.value.trim();
+          if (url) {
+            imagePreview.src = url;
+            imagePreview.classList.remove('hidden');
+            imagePlaceholder.classList.add('hidden');
+          } else {
+            imagePreview.classList.add('hidden');
+            imagePlaceholder.classList.remove('hidden');
+          }
+        });
+
+        // Link preview from amazon url
+        fieldAmazonUrl.addEventListener('input', function () {
+          const u = fieldAmazonUrl.value.trim();
+          fieldLinkPreview.textContent = u ? (u.length > 40 ? u.slice(0, 40) + '…' : u) : 'amazon.in/dp/…';
+        });
+
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          clearErrors();
+          showBanner(null);
+
+          const tagsRaw = ''; // tags field not in this design; kept null
+          const data = {
+            name: fieldName.value.trim(),
+            slug: fieldSlug.value.trim() || autoSlug(fieldName.value),
+            description: fieldDescription.value.trim(),
+            brand: fieldBrand.value.trim(),
+            price: parseFloat(fieldPrice.value) || 0,
+            original_price: null,
+            category_id: fieldCategory.value ? parseInt(fieldCategory.value) : null,
+            product_type: null,
+            target_audience: null,
+            aesthetic: null,
+            image_url: fieldImgUrl.value.trim(),
+            affiliate_url: fieldAmazonUrl.value.trim(),
+            tags: [],
+            seo_title: null,
+            seo_description: null,
+            is_featured: fieldIsFeatured.checked,
+            is_active: fieldIsActive.checked,
+            availability_status: fieldAvailability.value,
+          };
+
+          // Validation
+          let valid = true;
+          if (!data.name) { showError('name', true); setFieldError(fieldName, true); valid = false; } else { setFieldError(fieldName, false); }
+          if (!data.slug) { setFieldError(fieldSlug, true); valid = false; } else { setFieldError(fieldSlug, false); }
+          if (!data.category_id) { showError('category', true); setFieldError(fieldCategory, true); valid = false; } else { setFieldError(fieldCategory, false); }
+          if (!data.image_url) { showError('img-url', true); setFieldError(fieldImgUrl, true); valid = false; } else { setFieldError(fieldImgUrl, false); }
+          if (data.price <= 0) { showError('price', true); setFieldError(fieldPrice, true); valid = false; } else { setFieldError(fieldPrice, false); }
+          if (!data.affiliate_url || !data.affiliate_url.startsWith('https://www.amazon.in/')) { showError('amazon-url', true); setFieldError(fieldAmazonUrl, true); valid = false; } else { setFieldError(fieldAmazonUrl, false); }
+          if (!valid) return;
+
+          setSaving(true);
+          try {
+            if (editingId) {
+              await api.put('/api/products/' + editingId, data);
+            } else {
+              await api.post('/api/products', data);
+            }
+            showToast('Product saved');
+            showBanner('saved');
+            setTimeout(() => { window.location.href = 'products.html'; }, 800);
+          } catch (err) {
+            showToast(err.message || 'Save failed', 'error');
+            showBanner('api-error');
+          } finally {
+            setSaving(false);
+          }
+        });
+
+        document.getElementById('btn-save-draft').addEventListener('click', function () {
+          // Treat as save with draft status
+          fieldPublishedStatus.value = 'draft';
+          fieldIsActive.checked = false;
+          form.requestSubmit();
+        });
+        document.getElementById('btn-cancel').addEventListener('click', function () {
+          document.getElementById('unsaved-modal').showModal();
+        });
+        document.getElementById('unsaved-keep').addEventListener('click', function () {
+          document.getElementById('unsaved-modal').close();
+        });
+      }
+
+      async function loadProduct(id) {
+        try {
+          const p = await api.get('/api/products/' + id);
+          fieldId.value = p.id || '';
+          fieldName.value = p.name || '';
+          fieldSlug.value = p.slug || '';
+          fieldBrand.value = p.brand || '';
+          fieldCategory.value = p.category_id ? String(p.category_id) : '';
+          fieldDescription.value = p.description || '';
+          fieldImgUrl.value = p.image_url || '';
+          fieldPrice.value = p.price || '';
+          fieldAvailability.value = p.availability_status || 'In Stock';
+          fieldAmazonUrl.value = p.affiliate_url || '';
+          fieldIsActive.checked = p.is_active !== false;
+          fieldIsFeatured.checked = p.is_featured === true;
+          fieldPublishedStatus.value = p.is_active !== false ? 'published' : 'draft';
+          slugUserEdited = true; // don't overwrite existing slug
+
+          if (p.image_url) {
+            imagePreview.src = p.image_url;
+            imagePreview.classList.remove('hidden');
+            imagePlaceholder.classList.add('hidden');
+          }
+          fieldLinkPreview.textContent = p.affiliate_url ? (p.affiliate_url.length > 40 ? p.affiliate_url.slice(0, 40) + '…' : p.affiliate_url) : 'amazon.in/dp/…';
+        } catch (err) {
+          showToast('Failed to load product', 'error');
+        }
+      }
+
+      function autoSlug(name) {
+        return String(name || '')
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-+/, '')
+          .replace(/-+$/, '');
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container') || (function () {
+          const c = document.createElement('div');
+          c.id = 'toast-container';
+          c.className = 've-toast-container';
+          document.body.appendChild(c);
+          return c;
+        })();
+        const toast = document.createElement('div');
+        toast.className = 've-toast ve-toast--' + type;
+        toast.style.background = type === 'error' ? 'var(--ve-error-container)' : 'var(--ve-success-container)';
+        toast.style.color = type === 'error' ? 'var(--ve-on-error-container)' : 'var(--ve-on-success-container)';
+        toast.style.borderColor = type === 'error' ? 'var(--ve-error)' : 'var(--ve-success)';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 200);
+        }, 3000);
+      }
+
+    })();
+  </script>
+
+</body>
+</html>

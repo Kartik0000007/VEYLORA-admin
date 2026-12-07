@@ -1,0 +1,592 @@
+/*
+ * VEYLORA Admin — App Shell (sidebar, header, page layout)
+ * Built on the dark editorial design tokens. Used by every admin page.
+ */
+
+/* ------------------------------------------------------------------ */
+/* Application shell                                                  */
+/* ------------------------------------------------------------------ */
+.ve-app {
+  display: flex;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Mobile backdrop */
+.ve-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 17, 19, 0.6);
+  z-index: 30;
+  backdrop-filter: blur(2px);
+}
+
+/* Sidebar */
+.ve-sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 256px; /* fixed 256px sidebar per design system */
+  min-height: 100vh;
+  background: var(--ve-sidebar);
+  color: var(--ve-on-sidebar);
+  border-right: 1px solid var(--ve-border);
+  display: flex;
+  flex-direction: column;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+  transform: translatex(0);
+}
+
+/* Mobile: hidden drawer */
+@media (max-width: 1023px) {
+  .ve-sidebar {
+    transform: translatex(-100%);
+  }
+  .ve-backdrop {
+    display: block;
+  }
+}
+
+/* Mobile: open drawer state */
+.ve-sidebar--open {
+  transform: translatex(0) !important;
+}
+
+/* Desktop: sidebar visible */
+@media (min-width: 1024px) {
+  .ve-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transform: translatex(0) !important;
+  }
+  .ve-sidebar.collapsed {
+    width: 72px;
+  }
+  .ve-sidebar.collapsed .ve-sidebar-label,
+  .ve-sidebar.collapsed .ve-sidebar-text {
+    display: none;
+  }
+}
+
+/* Sidebar brand header */
+.ve-sidebar-brand {
+  height: 64px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--ve-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ve-sidebar-brand .ve-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.ve-sidebar-brand .ve-brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ve-radius-full);
+  object-fit: cover;
+  border: 1px solid rgba(200, 169, 110, 0.4);
+  shrink: 0;
+}
+
+.ve-sidebar-brand .ve-brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ve-sidebar-brand .ve-brand-name {
+  font-family: var(--ve-font-title);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  color: var(--ve-on-sidebar);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ve-sidebar-brand .ve-brand-admin {
+  font-family: var(--ve-font-label);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--ve-primary);
+  white-space: nowrap;
+}
+
+.ve-sidebar-brand .ve-mobile-close {
+  display: none;
+  padding: 6px;
+  border-radius: var(--ve-radius-sm);
+  color: var(--ve-muted);
+}
+
+.ve-sidebar-brand .ve-mobile-close:hover {
+  color: var(--ve-on-sidebar);
+}
+
+@media (max-width: 1023px) {
+  .ve-sidebar-brand .ve-mobile-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Sidebar nav */
+.ve-sidebar-nav {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.ve-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--ve-radius);
+  color: var(--ve-muted);
+  text-decoration: none;
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.ve-sidebar-item .material-symbols-outlined {
+  width: 20px;
+  height: 20px;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.ve-sidebar-item:hover {
+  color: var(--ve-on-sidebar);
+  background: var(--ve-surface-elevated);
+}
+
+.ve-sidebar-item--active {
+  background: var(--ve-primary-container);
+  color: var(--ve-on-primary-container);
+  border: 1px solid rgba(200, 169, 110, 0.3);
+}
+
+.ve-sidebar-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sidebar bottom (profile + logout) */
+.ve-sidebar-bottom {
+  padding: 24px;
+  border-top: 1px solid var(--ve-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ve-sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--ve-radius);
+  color: var(--ve-on-sidebar);
+  text-decoration: none;
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  transition: background-color 150ms ease-out;
+}
+
+.ve-sidebar-profile:hover {
+  background: var(--ve-surface-elevated);
+}
+
+.ve-sidebar-profile .ve-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ve-radius-full);
+  background: var(--ve-primary-container);
+  color: var(--ve-on-primary-container);
+  border: 1px solid rgba(200, 169, 110, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--ve-font-label);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.ve-sidebar-profile .ve-profile-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ve-sidebar-profile .ve-profile-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ve-on-sidebar);
+}
+
+.ve-sidebar-profile .ve-profile-email {
+  font-family: var(--ve-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--ve-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ve-sidebar-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--ve-radius);
+  color: var(--ve-muted);
+  text-decoration: none;
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+}
+
+.ve-sidebar-logout .material-symbols-outlined {
+  width: 18px;
+  height: 18px;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 18;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.ve-sidebar-logout:hover {
+  color: var(--ve-on-error-container);
+  background: var(--ve-error-container);
+}
+
+/* Collapsed sidebar: hide labels but keep icons */
+.ve-sidebar.collapsed .ve-sidebar-item span:not(.material-symbols-outlined),
+.ve-sidebar.collapsed .ve-sidebar-profile span:not(.material-symbols-outlined),
+.ve-sidebar.collapsed .ve-sidebar-logout span:not(.material-symbols-outlined) {
+  display: none;
+}
+.ve-sidebar.collapsed .ve-sidebar-item {
+  justify-content: center;
+  padding: 10px;
+}
+.ve-sidebar.collapsed .ve-sidebar-profile {
+  justify-content: center;
+  padding: 10px;
+}
+.ve-sidebar.collapsed .ve-sidebar-profile .ve-avatar,
+.ve-sidebar.collapsed .ve-sidebar-profile .ve-profile-info {
+  display: none;
+}
+
+/* Header */
+.ve-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  height: 64px;
+  background: var(--ve-sidebar);
+  border-bottom: 1px solid var(--ve-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 32px;
+  flex-shrink: 0;
+}
+
+.ve-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ve-header-toggle {
+  padding: 8px;
+  border-radius: var(--ve-radius);
+  border: 1px solid var(--ve-border);
+  background: var(--ve-surface);
+  color: var(--ve-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ve-header-toggle:hover {
+  color: var(--ve-on-surface);
+}
+
+.ve-header-toggle .material-symbols-outlined {
+  width: 18px;
+  height: 18px;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 18;
+}
+
+.ve-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--ve-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ve-muted);
+  min-width: 0;
+}
+
+.ve-breadcrumb a {
+  color: var(--ve-muted);
+  text-decoration: none;
+}
+
+.ve-breadcrumb a:hover {
+  color: var(--ve-on-surface);
+}
+
+.ve-breadcrumb .ve-breadcrumb-current {
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ve-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ve-breadcrumb .material-symbols-outlined {
+  width: 16px;
+  height: 16px;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 16;
+  color: var(--ve-muted);
+  flex-shrink: 0;
+}
+
+.ve-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ve-header-action {
+  padding: 8px;
+  border-radius: var(--ve-radius);
+  border: 1px solid var(--ve-border);
+  background: var(--ve-surface);
+  color: var(--ve-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ve-header-action:hover {
+  color: var(--ve-on-surface);
+}
+
+.ve-header-action .material-symbols-outlined {
+  width: 18px;
+  height: 18px;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 18;
+}
+
+.ve-header-profile {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--ve-radius-full);
+  background: var(--ve-primary-container);
+  color: var(--ve-on-primary-container);
+  border: 1px solid rgba(200, 169, 110, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ve-font-label);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Page main content */
+.ve-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+
+@media (min-width: 1024px) {
+  .ve-main {
+    margin-left: 256px;
+    padding: 32px;
+  }
+}
+
+.ve-main > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+}
+
+.ve-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 640px) {
+  .ve-page-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+  }
+}
+
+.ve-page-title {
+  font-family: var(--ve-font-display);
+  font-size: 36px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--ve-on-background);
+  margin: 0;
+}
+
+@media (max-width: 639px) {
+  .ve-page-title {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+
+.ve-page-subtitle {
+  font-family: var(--ve-font-body);
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--ve-muted);
+  margin: 4px 0 0 0;
+}
+
+.ve-page-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+@media (min-width: 640px) {
+  .ve-page-actions {
+    margin-top: 0;
+  }
+}
+
+/* Section headings within pages */
+.ve-section-title {
+  font-family: var(--ve-font-headline);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+  color: var(--ve-on-surface);
+  margin: 0 0 8px 0;
+}
+
+.ve-section-subtitle {
+  font-family: var(--ve-font-body);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ve-muted);
+  margin: 0;
+}
+
+/* Toast container */
+.ve-toast-container {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.ve-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--ve-radius);
+  border: 1px solid transparent;
+  font-family: var(--ve-font-label);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--ve-on-surface);
+  background: var(--ve-surface-elevated);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  min-width: 200px;
+  animation: ve-toast-enter 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.ve-toast--success {
+  background: var(--ve-success-container);
+  color: var(--ve-on-success-container);
+  border-color: var(--ve-success);
+}
+
+.ve-toast--error {
+  background: var(--ve-error-container);
+  color: var(--ve-on-error-container);
+  border-color: var(--ve-error);
+}
+
+@keyframes ve-toast-enter {
+  from {
+    opacity: 0;
+    transform: translatey(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translatey(0);
+  }
+}

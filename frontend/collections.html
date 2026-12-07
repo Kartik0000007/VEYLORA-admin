@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Collections — VEYLORA Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101113', 'on-background': '#F3EFE7',
+        'sidebar': '#141518', 'on-sidebar': '#F3EFE7',
+        'surface': '#1A1B1F', 'on-surface': '#F3EFE7',
+        'surface-elevated': '#202126', 'on-surface-elevated': '#F3EFE7',
+        'surface-hover': '#26282E', 'on-surface-hover': '#F3EFE7',
+        'muted': '#96969B', 'border': '#303136', 'border-subtle': '#242529',
+        'primary': '#C8A96E', 'on-primary': '#141518', 'primary-hover': '#D6BA82',
+        'on-primary-hover': '#141518', 'primary-container': '#262016', 'on-primary-container': '#E3C285',
+        'success': '#2F855A', 'on-success': '#FEFEFD', 'success-container': '#15261E', 'on-success-container': '#68C194',
+        'warning': '#B78338', 'on-warning': '#101113', 'warning-container': '#282014', 'on-warning-container': '#E0AF67',
+        'error': '#A84848', 'on-error': '#F3EFE7', 'error-container': '#2A1617', 'on-error-container': '#E58A8A',
+        'neutral-container': '#24252A', 'on-neutral-container': '#C7C6CB',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '6px', 'md': '8px', 'lg': '12px', 'xl': '16px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '40px', 'page-margin': '32px' },
+      fontFamily: { 'display': ['"Plus Jakarta Sans"', 'sans-serif'], 'headline': ['"Plus Jakarta Sans"', 'sans-serif'], 'title': ['"Plus Jakarta Sans"', 'sans-serif'], 'body': ['"Plus Jakarta Sans"', 'sans-serif'], 'label': ['"Plus Jakarta Sans"', 'sans-serif'], 'mono': ['"Source Code Pro"', 'monospace'] },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: { 'state-change': '150ms', 'surface-enter': '200ms', 'surface-exit': '150ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out', 'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)', 'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)' },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+  }
+</style>
+<link rel="stylesheet" href="src/css/design-tokens.css"/>
+<link rel="stylesheet" href="src/css/app-shell.css"/>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="mobile-backdrop" class="ve-backdrop" onclick="closeMobileSidebar()"></div>
+
+  <aside id="app-sidebar" class="ve-sidebar">
+    <div class="ve-sidebar-brand">
+      <a href="dashboard.html" class="ve-brand-link">
+        <img src="src/assets/veylora-logo.png" alt="VEYLORA" class="ve-brand-logo"/>
+        <div class="ve-brand-text">
+          <span class="ve-brand-name">VEYLORA</span>
+          <span class="ve-brand-admin">ADMIN</span>
+        </div>
+      </a>
+      <button id="mobile-close-btn" type="button" aria-label="Close navigation" class="ve-mobile-close">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <nav aria-label="Primary navigation" class="ve-sidebar-nav">
+      <a href="dashboard.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+        <span class="ve-sidebar-label">Overview</span>
+      </a>
+      <a href="products.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+        <span class="ve-sidebar-label">Products</span>
+      </a>
+      <a href="categories.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">category</span>
+        <span class="ve-sidebar-label">Categories</span>
+      </a>
+      <a href="aesthetics.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="ve-sidebar-label">Aesthetics &amp; Collections</span>
+      </a>
+      <a href="settings.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+        <span class="ve-sidebar-label">Settings</span>
+      </a>
+    </nav>
+
+    <div class="ve-sidebar-bottom" id="sidebar-bottom"></div>
+  </aside>
+
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="ve-header">
+      <div class="ve-header-left">
+        <button id="sidebar-toggle-btn" type="button" aria-label="Toggle sidebar" class="ve-header-toggle">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="ve-breadcrumb">
+          <a href="dashboard.html" class="hover:text-on-surface"><span class="text-body-sm text-muted">Overview</span></a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-lg text-on-surface">Collections</span>
+        </nav>
+      </div>
+      <div class="ve-header-right">
+        <button type="button" aria-label="Notifications" class="ve-header-action">
+          <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+        </button>
+        <a href="account-profile.html" aria-label="Admin profile" class="ve-header-profile" id="header-profile">AM</a>
+      </div>
+    </header>
+
+    <main id="main-content" class="ve-main">
+      <div class="ve-page-header">
+        <div>
+          <h1 class="ve-page-title">Collections</h1>
+          <p class="ve-page-subtitle">Organise products into shoppable editorial collections.</p>
+        </div>
+        <button type="button" id="btn-new-collection" class="ve-btn-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg">New Collection</span>
+        </button>
+      </div>
+
+      <p class="text-body-sm text-muted mb-gutter-lg">Collections are editorial groupings of products. This view shows the design layout; collection CRUD requires a backend collections endpoint.</p>
+
+      <!-- Editorial Collection Cards Grid -->
+      <section aria-label="Curated collections" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch" id="collections-grid">
+        <div class="xl:col-span-3 bg-surface border border-border rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-surface-elevated border border-border flex items-center justify-center text-muted">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">collections_bookmark</span>
+          </span>
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">No collections yet</h2>
+            <p class="text-body-sm text-muted mt-1">Create your first collection to organise VEYLORA fashion listings.</p>
+          </div>
+          <button type="button" id="btn-empty-add" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg">Add Collection</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Add / Edit Collection Modal -->
+  <dialog id="collection-modal" class="ve-dialog" aria-labelledby="col-modal-title">
+    <header class="flex items-center justify-between pb-3 mb-gutter-md border-b border-border">
+      <h2 id="col-modal-title" class="font-headline text-headline-md text-on-surface">Add Collection</h2>
+      <button type="button" aria-label="Close" class="p-1 rounded text-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="collection-form" class="flex flex-col gap-gutter-md" novalidate>
+      <input type="hidden" id="col-field-id"/>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Collection Name <span class="text-error">*</span></span>
+          <input id="col-field-name" type="text" required class="ve-input"/>
+          <span id="col-err-name" class="ve-error-msg">Collection name is required.</span>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Slug <span class="text-error">*</span></span>
+          <input id="col-field-slug" type="text" required class="ve-input font-mono text-mono-sm"/>
+          <span id="col-err-slug" class="ve-error-msg">Slug is required.</span>
+        </label>
+      </div>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-lg text-on-surface">Description</span>
+        <textarea id="col-field-description" rows="2" class="ve-input"></textarea>
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-lg text-on-surface">Cover Image URL</span>
+        <input id="col-field-cover" type="url" class="ve-input font-mono text-mono-sm"/>
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Display Order</span>
+          <input id="col-field-order" type="number" value="1" class="ve-input tabular-nums"/>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Publication Status</span>
+          <select id="col-field-status" class="ve-select">
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+        </label>
+      </div>
+      <footer class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" class="px-gutter-md py-2 rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-hover">Cancel</button>
+        <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Save Collection</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="src/js/config.js" data-api-base=""></script>
+  <script src="src/js/api.js"></script>
+  <script src="src/js/auth.js"></script>
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const closeBtn = document.getElementById('mobile-close-btn');
+
+      toggleBtn.addEventListener('click', function () {
+        if (window.innerWidth < 1024) {
+          sidebar.classList.toggle('ve-sidebar--open');
+          backdrop.classList.toggle('hidden');
+        } else {
+          sidebar.classList.toggle('collapsed');
+        }
+      });
+      function closeMobileSidebar() {
+        sidebar.classList.remove('ve-sidebar--open');
+        backdrop.classList.add('hidden');
+      }
+      closeBtn.addEventListener('click', closeMobileSidebar);
+
+      function escapeHtml(text) {
+        const d = document.createElement('div');
+        d.textContent = text;
+        return d.innerHTML;
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container') || (function () {
+          const c = document.createElement('div');
+          c.id = 'toast-container';
+          c.className = 've-toast-container';
+          document.body.appendChild(c);
+          return c;
+        })();
+        const toast = document.createElement('div');
+        toast.className = 've-toast ve-toast--' + type;
+        toast.style.background = type === 'error' ? 'var(--ve-error-container)' : 'var(--ve-success-container)';
+        toast.style.color = type === 'error' ? 'var(--ve-on-error-container)' : 'var(--ve-on-success-container)';
+        toast.style.borderColor = type === 'error' ? 'var(--ve-error)' : 'var(--ve-success)';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 200);
+        }, 3000);
+      }
+
+      requireAuth().then(function () {
+        try {
+          const res = api.get ? null : null;
+        } catch {}
+        renderSidebarProfile();
+      });
+
+      async function renderSidebarProfile() {
+        try {
+          const res = await api.get('/api/auth/me');
+          const user = res && res.user ? res.user : null;
+          if (user) {
+            const initials = (user.name || user.email || 'AM').split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2) || 'AM';
+            const bottom = document.getElementById('sidebar-bottom');
+            bottom.innerHTML = `
+              <a href="account-profile.html" class="ve-sidebar-profile">
+                <span class="ve-avatar">${initials}</span>
+                <div class="ve-profile-info">
+                  <span class="ve-profile-name">${escapeHtml(user.name || user.email)}</span>
+                  <span class="ve-profile-email">${escapeHtml(user.email || '')}</span>
+                </div>
+              </a>
+              <a href="login.html" class="ve-sidebar-logout" onclick="event.preventDefault(); logout();">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span class="ve-sidebar-label">Logout</span>
+              </a>
+            `;
+            document.getElementById('header-profile').textContent = initials;
+          }
+        } catch { /* best effort */ }
+      }
+
+      const collectionModal = document.getElementById('collection-modal');
+      const collectionForm = document.getElementById('collection-form');
+      document.getElementById('btn-new-collection').addEventListener('click', function () {
+        document.getElementById('col-modal-title').textContent = 'Add Collection';
+        collectionForm.reset();
+        document.getElementById('col-field-id').value = '';
+        document.getElementById('col-err-name').classList.remove('visible');
+        document.getElementById('col-err-slug').classList.remove('visible');
+        collectionModal.showModal();
+      });
+      document.getElementById('btn-empty-add').addEventListener('click', function () {
+        document.getElementById('btn-new-collection').click();
+      });
+      collectionModal.addEventListener('click', function (e) { if (e.target === collectionModal) collectionModal.close(); });
+
+      collectionForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showToast('Collections require backend support. This layout is ready for the collections API.', 'error');
+        collectionModal.close();
+      });
+
+    })();
+  </script>
+
+</body>
+</html>
