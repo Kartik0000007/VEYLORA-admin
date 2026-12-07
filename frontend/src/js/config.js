@@ -16,15 +16,6 @@
     window.location.hostname === 'localhost' ||
     window.location.hostname === '127.0.0.1';
 
-  // Production default: set data-api-base on the script tag for standalone deployment
-  // Example: <script src="src/js/config.js" data-api-base="https://api.veylora.example.com"></script>
-  if (!dataApiBase && !isLocalhost) {
-    console.warn(
-      'VEYLORA Admin: data-api-base not set. API_BASE defaults to window.location.origin. ' +
-      'Set data-api-base on the script tag for production deployments.'
-    );
-  }
-
   const config = {
     API_BASE:
       dataApiBase ||

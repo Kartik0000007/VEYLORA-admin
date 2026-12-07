@@ -3,296 +3,190 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Veylora Admin — Settings</title>
+  <title>Veylora Admin — Site Settings</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
   <style>
-    :root {
-      --background: #101113;
-      --on-background: #F3EFE7;
-      --sidebar: #141518;
-      --on-sidebar: #F3EFE7;
-      --surface: #1A1B1F;
-      --on-surface: #F3EFE7;
-      --surface-elevated: #202126;
-      --on-surface-elevated: #F3EFE7;
-      --surface-hover: #26282E;
-      --on-surface-hover: #F3EFE7;
-      --muted: #96969B;
-      --border: #303136;
-      --border-subtle: #242529;
-      --primary: #C8A96E;
-      --on-primary: #141518;
-      --primary-hover: #D6BA82;
-      --on-primary-hover: #141518;
-      --primary-container: #262016;
-      --on-primary-container: #E3C285;
-      --success: #2F855A;
-      --on-success: #FEFEFD;
-      --success-container: #15261E;
-      --on-success-container: #68C194;
-      --warning: #B78338;
-      --on-warning: #101113;
-      --warning-container: #282014;
-      --on-warning-container: #E0AF67;
-      --error: #A84848;
-      --on-error: #F3EFE7;
-      --error-container: #2A1617;
-      --on-error-container: #E58A8A;
-      --neutral-container: #24252A;
-      --on-neutral-container: #C7C6CB;
-    }
-
-    * { box-sizing: border-box; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--background); color: var-on-background; min-height: 100vh; overflow-x: hidden; }
-    *::selection { background: var(--primary-container); color: var-on-primary-container; }
-    a { color: inherit; text-decoration: none; }
-    .font-mono { font-family: 'Source Code Pro', monospace; }
-
-    /* Sidebar */ .sidebar { width: 256px; flex-shrink: 0; background: var(--sidebar); height: 100vh; position: fixed; left: 0; top: 0; bottom: 0; padding: 24px 0; }
-    .sidebar-brand { padding: 0 24px 24px; font-size: 36px; font-weight: 600; letter-spacing: -0.5px; color: var-on-sidebar; font-family: 'Plus Jakarta Sans', sans-serif; }
-    .sidebar-brand .mono { font-family: 'Source Code Pro', monospace; font-size: 12px; color: var(--muted); }
-    .nav-section { padding: 0 24px 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
-    .nav-item { display: flex; align-items: center; gap: 12px; padding: 8px 24px; border-radius: 6px; margin: 2px 0; color: var-on-sidebar; font-weight: 500; font-size: 14px; transition: background 150ms ease-out; }
-    .nav-item:hover { background: var(--surface-hover); color: var-on-surface-hover; }
-    .nav-item.active { background: var(--primary-container); color: var-on-primary-container; }
-    .nav-item .material-symbols-outlined { width: 20px; font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; color: var-on-sidebar; }
-    .nav-divider { height: 1px; background: var(--border); margin: 4px 24px; }
-    .nav-logout { padding: 8px 24px; margin: 4px 24px 0; width: 100%; text-align: left; border-radius: 6px; font-size: 13px; color: var-on-sidebar; transition: background 150ms ease-out; }
-    .nav-logout:hover { background: var(--error-container); color: var-on-error-container; }
-
-    /* Header */ .header { position: fixed; top: 0; left: 256px; right: 0; height: 64px; background: var(--surface-elevated); border-bottom: 1px solid var(--border); padding: 0 32px; display: flex; align-items: center; justify-content: space-between; z-index: 100; }
-    .header-brand { font-size: 24px; font-weight: 600; letter-spacing: -0.25px; color: var-on-background; display: flex; align-items: center; gap: 8px; }
-    .header-brand .mono { font-family: 'Source Code Pro', monospace; font-size: 11px; color: var(--muted); }
-    .header-actions { display: flex; align-items: center; gap: 16px; }
-    .user-profile { display: flex; align-items: gap: 8px; padding: 8px 16px; border-radius: 6px; background: var(--surface); font-size: 13px; }
-    .user-profile .mono { font-family: 'Source Code Pro', monospace; font-size: 11px; color: var(--muted); }
-
-    /* Main */ .main { margin-left: 256px; margin-top: 64px; padding: 32px; max-width: none; }
-    .main-title { font-size: 36px; font-weight: 600; letter-spacing: -0.5px; color: var-on-background; margin-bottom: 24px; }
-    .main-title .mono { font-family: 'Source Code Pro', monospace; font-size: 12px; color: var(--muted); }
-
-    /* Settings section */
-    .settings-section { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
-    .settings-section .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .settings-section .section-header h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.1px; color: var-on-surface-elevated; }
-
-    /* Form */
-    .form-group { margin-bottom: 12px; }
-    .form-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 4px; display: block; }
-    .form-input { width: 100%; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: var-on-surface; transition: border-color 150ms ease-out; }
-    .form-input:focus { outline: none; border-color: var(--primary); }
-    .form-textarea { width: 100%; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: var-on-surface; min-height: 80px; resize: vertical; }
-    .form-textarea:focus { outline: none; border-color: var(--primary); }
-
-    /* Toggle */
-    .toggle { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; transition: border-color 150ms ease-out; }
-    .toggle:hover { border-color: var(--primary); }
-    .toggle-input { width: 32px; height: 20px; border-radius: 9999px; background: var(--muted); position: relative; transition: background 150ms ease-out; }
-    .toggle-input.active { background: var(--primary); }
-    .toggle-input::after { content: ''; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: white; top: 2px; left: 2px; transition: transform 150ms ease-out; }
-    .toggle-input.active::after { transform: translateX(20px); }
-
-    /* Change Password Section */
-    .password-section { background: var(--surface-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
-    .password-section .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-    .password-section .section-header h3 { font-size: 16px; font-weight: 600; letter-spacing: -0.1px; color: var-on-surface-elevated; }
-
-    .password-form .form-group { margin-bottom: 12px; }
-    .password-form .form-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); margin-bottom: 4px; display: block; }
-    .password-form .form-input { width: 100%; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: var-on-surface; transition: border-color 150ms ease-out; }
-    .password-form .form-input:focus { outline: none; border-color: var(--primary); }
-    .password-form .form-input::placeholder { color: var(--muted); }
-
-    /* Buttons */
-    .action-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--primary-container); color: var-on-primary-container; border: none; border-radius: 6px; font-size: 12px; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; transition: background 150ms ease-out; }
-    .action-btn:hover { background: var(--primary-hover); }
-    .action-btn.secondary { background: var(--surface); color: var-on-surface; border: 1px solid var(--border); }
-
-    /* Empty state */
-    .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
-    .empty-state .material-symbols-outlined { width: 48px; height: 48px; margin: 0 auto 12px; opacity: 0.5; }
-
-    /* Focus visible */ *:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f0f11; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
   </style>
 </head>
-<body>
+<body class="bg-surface text-on-surface min-h-screen">
   <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="sidebar-brand">Veylora<span class="mono">admin</span></div>
-    <div class="nav-section">Navigation</div>
-    <a href="dashboard.html" class="nav-item active"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
-    <a href="categories.html" class="nav-item"><span class="material-symbols-outlined">category</span>Categories</a>
-    <a href="collections.html" class="nav-item"><span class="material-symbols-outlined">collections_bookmark</span>Collections</a>
-    <a href="aesthetics.html" class="nav-item"><span class="material-symbols-outlined">style</span>Aesthetics</a>
-    <a href="products.html" class="nav-item"><span class="material-symbols-outlined">inventory_2</span>Products</a>
-    <a href="settings.html" class="nav-item active"><span class="material-symbols-outlined">settings</span>Settings</a>
-    <div class="nav-divider"></div>
-    <button class="nav-logout" id="logoutBtn">Sign Out</button>
+  <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-low border-r border-outline-variant/30 transform -translate-x-full transition-transform duration-300" id="sidebar">
+    <div class="flex items-center justify-between px-6 py-4">
+      <span class="font-bold text-xl text-primary">Veylora</span>
+      <button id="closeSidebar" class="text-outline-variant hover:text-on-surface">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <nav class="px-4 py-2 space-y-1">
+      <a href="dashboard.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined">dashboard</span>
+        Dashboard
+      </a>
+      <a href="products.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined">inventory_2</span>
+        Products
+      </a>
+      <a href="categories.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined">category</span>
+        Categories
+      </a>
+      <a href="aesthetics.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
+        <span class="material-symbols-outlined">style</span>
+        Aesthetics
+      </a>
+      <a href="settings.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-on-primary">
+        <span class="material-symbols-outlined">settings</span>
+        Settings
+      </a>
+    </nav>
+    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-outline-variant/30">
+      <button id="logoutBtn" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-red-400 hover:bg-red-400/10 transition-colors">
+        <span class="material-symbols-outlined">logout</span>
+        Sign Out
+      </button>
+    </div>
   </aside>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="header-brand">Veylora<span class="mono">admin</span></div>
-    <div class="header-actions">
-      <div class="user-profile"><span>Curator</span><span class="mono">admin</span></div>
-    </div>
-  </header>
+  <div id="overlay" class="fixed inset-0 z-40 bg-black/50 hidden" onclick="toggleSidebar()"></div>
 
-  <!-- Main Content -->
-  <main class="main">
-    <h1 class="main-title">Settings</h1>
-
-    <!-- Site Settings -->
-    <section class="settings-section">
-      <div class="section-header">
-        <h3>Site Configuration</h3>
-        <span>General site settings</span>
+  <div class="flex-1 pl-0 lg:pl-64 p-6">
+    <header class="flex items-center justify-between mb-8">
+      <div>
+        <button id="openSidebar" class="lg:hidden text-outline-variant">
+          <span class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+        <h1 class="text-2xl font-bold text-on-surface">Site Settings</h1>
       </div>
+    </header>
 
-      <div class="form-group">
-        <label class="form-label">Site Name</label>
-        <input type="text" class="form-input" value="Veylora"/>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Site Tagline</label>
-        <input type="text" class="form-input" value="Haute Curation Archive"/>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Hero Headline</label>
-        <input type="text" class="form-input" value="EVERY STYLE. ONE DESTINATION."/>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Hero Subhead</label>
-        <textarea class="form-textarea">A curated fashion discovery sanctuary bridging architectural editorial luxury with accessible, certified sartorial pieces available directly on Amazon.in.</textarea>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Curated Pieces Count</label>
-        <input type="text" class="form-input" value="12000+"/>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Aesthetics Count</label>
-        <input type="text" value="18"/>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label">Amazon Verified</label>
-        <div class="toggle" id="amazonVerifiedToggle">
-          <div class="toggle-input" active></div>
-          <span>Enabled</span>
+    <div class="max-w-2xl">
+      <form id="settingsForm" class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 space-y-6">
+        <div>
+          <h2 class="font-bold text-lg text-on-surface mb-4">Brand &amp; Hero</h2>
+          <div class="space-y-4" id="settingsContainer">
+            <!-- Settings injected here by JS -->
+            <div class="flex items-center justify-between py-4">
+              <span class="text-outline text-sm">Loading settings…</span>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Change Password -->
-    <section class="password-section">
-      <div class="section-header">
-        <h3>Change Password</h3>
-        <span>Update your account password</span>
-      </div>
-
-      <p class="text-sm" style="color: var(--muted); margin-bottom: 16px;">
-        Changing your password signs out every session. You will need to log in again.
-      </p>
-
-      <form class="password-form">
-        <div class="form-group">
-          <label class="form-label">Current Password</label>
-          <input type="password" class="form-input" placeholder="Current password" required/>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">New Password</label>
-          <input type="password" class="form-input" placeholder="New password" required/>
-          <p class="text-xs" style="color: var(--muted); margin-top: 4px;">
-            8–128 characters with uppercase, lowercase, a number, and a special character (!@#$%^&amp;*).
-          </p>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label">Confirm New Password</label>
-          <input type="password" class="form-input" placeholder="Confirm new password" required/>
-        </div>
-
-        <p id="passwordError" style="color: var(--error); display: none; margin-top: 12px;"></p>
-
-        <div style="margin-top: 24px; display: flex; gap: 8px;">
-          <button type="button" class="action-btn secondary" id="cancelPasswordBtn">Cancel</button>
-          <button type="submit" class="action-btn" id="changePasswordBtn">Change Password</button>
+        <div class="flex justify-end">
+          <button type="submit" id="saveSettingsBtn" class="px-8 py-3 rounded-lg bg-primary text-on-primary hover:bg-primary-fixed transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed">
+            Save Settings
+          </button>
         </div>
       </form>
-    </section>
-  </main>
 
+      <div class="mt-8 p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg text-sm text-outline-variant">
+        <p class="font-medium mb-2">How settings publish to the website:</p>
+        <ul class="list-disc list-inside space-y-1 text-xs text-outline">
+          <li>Settings are saved to the PostgreSQL database via the API.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2"></div>
+  </div>
+
+  <script src="src/js/config.js" data-api-base=""></script>
+  <script src="src/js/api.js"></script>
+  <script src="src/js/auth.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const logoutBtn = document.querySelector('.nav-logout');
-      if (logoutBtn) {
-        logoutBtn.addEventListener('click', function() {
-          showToast('Signed out successfully');
-          setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+    requireAuth();
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      logout();
+    });
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('overlay').classList.toggle('hidden');
+    }
+    document.getElementById('openSidebar').addEventListener('click', toggleSidebar);
+    document.getElementById('closeSidebar').addEventListener('click', toggleSidebar);
+
+    const container = document.getElementById('settingsContainer');
+
+    // --- Toast ---
+    function showToast(message, type = 'success') {
+      const c = document.getElementById('toastContainer');
+      const t = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-500/90' : 'bg-primary/90';
+      const tc = type === 'error' ? 'text-on-red-500' : 'text-on-primary';
+      t.className = `px-4 py-3 rounded-lg shadow-xl ${bg} ${tc} text-sm font-medium min-w-[200px]`;
+      t.textContent = message;
+      c.appendChild(t);
+      setTimeout(() => {
+        t.style.opacity = '0';
+        setTimeout(() => t.remove(), 300);
+      }, 3000);
+    }
+
+    async function loadSettings() {
+      try {
+        const settings = await api.get('/api/settings');
+        container.innerHTML = '';
+        const entries = Object.entries(settings);
+        if (entries.length === 0) {
+          container.innerHTML = '<p class="text-outline text-sm py-4">No settings found.</p>';
+          return;
+        }
+        entries.forEach(([key, value]) => {
+          const div = document.createElement('div');
+          div.className = 'grid grid-cols-1 md:grid-cols-3 gap-4 items-end p-4 border border-outline-variant/20 rounded-lg bg-surface-container-lowest/50';
+          div.innerHTML = `
+            <label class="text-sm font-medium text-on-surface-variant break-words">${escapeHtml(key)}</label>
+            <input type="text" data-key="${escapeHtml(key)}" value="${escapeHtml(value || '')}"
+              class="w-full bg-surface-container-low border border-outline-variant/50 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:outline-none"/>
+          `;
+          container.appendChild(div);
         });
+      } catch (err) {
+        container.innerHTML = '<p class="text-red-400 text-sm">Failed to load settings</p>';
+        showToast('Failed to load settings', 'error');
       }
+    }
 
-      // Toggle switch
-      const toggleInputs = document.querySelectorAll('.toggle-input');
-      toggleInputs.forEach(input => {
-        input.addEventListener('click', function() {
-          this.classList.toggle('active');
-        });
-      });
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
 
-      // Password form
-      const passwordForm = document.querySelector('.password-form');
-      if (passwordForm) {
-        const passwordError = document.getElementById('passwordError');
-        const changePasswordBtn = document.getElementById('changePasswordBtn');
-        const cancelPasswordBtn = document.getElementById('cancelPasswordBtn');
+    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inputs = container.querySelectorAll('input[data-key]');
+      const btn = document.getElementById('saveSettingsBtn');
+      btn.disabled = true;
+      btn.textContent = 'Saving…';
 
-        changePasswordBtn.addEventListener('click', function(e) {
-          e.preventDefault();
-          const currentPassword = passwordForm.querySelector('input[type="password"]:nth-child(1)').value;
-          const newPassword = passwordForm.querySelector('input[type="password"]:nth-child(2)').value;
-          const confirmPassword = passwordForm.querySelector('input[type="password"]:nth-child(3)').value;
-
-          if (newPassword !== confirmPassword) {
-            passwordError.textContent = 'New password and confirmation do not match.';
-            passwordError.style.display = 'block';
-            return;
+      try {
+        let failed = 0;
+        for (const input of inputs) {
+          try {
+            await api.put(`/api/settings/${input.dataset.key}`, { setting_value: input.value });
+          } catch {
+            failed += 1;
           }
-
-          const strong = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{8,128}$/.test(newPassword);
-          if (!strong) {
-            passwordError.textContent = 'Password must be 8–128 characters and include uppercase, lowercase, a number, and a special character (!@#$%^&amp;*).';
-            passwordError.style.display = 'block';
-            return;
-          }
-
-          passwordError.style.display = 'none';
-          showToast('Password changed. Please log in again.');
-          setTimeout(() => { window.location.href = 'login.html'; }, 1500);
-        });
-
-        cancelPasswordBtn.addEventListener('click', function() {
-          passwordForm.reset();
-          passwordError.style.display = 'none';
-        });
+        }
+        if (failed === 0) {
+          showToast('Settings saved successfully');
+        } else {
+          showToast(`${failed} setting(s) failed to save`, 'error');
+        }
+      } catch (err) {
+        showToast(err.message || 'Save failed', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Settings';
       }
     });
 
-    function showToast(message) {
-      const toast = document.createElement('div');
-      toast.className = 'toast';
-      toast.textContent = message;
-      document.body.appendChild(toast);
-      setTimeout(() => toast.classList.add('show'), 100);
-      setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 200); }, 3000);
-    }
+    loadSettings();
   </script>
 </body>
 </html>
