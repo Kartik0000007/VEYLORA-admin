@@ -3,406 +3,554 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Veylora Admin — Categories</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f0f11; }
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-  </style>
+  <title>Categories — VEYLORA Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101113', 'on-background': '#F3EFE7',
+        'sidebar': '#141518', 'on-sidebar': '#F3EFE7',
+        'surface': '#1A1B1F', 'on-surface': '#F3EFE7',
+        'surface-elevated': '#202126', 'on-surface-elevated': '#F3EFE7',
+        'surface-hover': '#26282E', 'on-surface-hover': '#F3EFE7',
+        'muted': '#96969B', 'border': '#303136', 'border-subtle': '#242529',
+        'primary': '#C8A96E', 'on-primary': '#141518', 'primary-hover': '#D6BA82',
+        'on-primary-hover': '#141518', 'primary-container': '#262016', 'on-primary-container': '#E3C285',
+        'success': '#2F855A', 'on-success': '#FEFEFD', 'success-container': '#15261E', 'on-success-container': '#68C194',
+        'warning': '#B78338', 'on-warning': '#101113', 'warning-container': '#282014', 'on-warning-container': '#E0AF67',
+        'error': '#A84848', 'on-error': '#F3EFE7', 'error-container': '#2A1617', 'on-error-container': '#E58A8A',
+        'neutral-container': '#24252A', 'on-neutral-container': '#C7C6CB',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '6px', 'md': '8px', 'lg': '12px', 'xl': '16px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '40px', 'page-margin': '32px' },
+      fontFamily: { 'display': ['"Plus Jakarta Sans"', 'sans-serif'], 'headline': ['"Plus Jakarta Sans"', 'sans-serif'], 'title': ['"Plus Jakarta Sans"', 'sans-serif'], 'body': ['"Plus Jakarta Sans"', 'sans-serif'], 'label': ['"Plus Jakarta Sans"', 'sans-serif'], 'mono': ['"Source Code Pro"', 'monospace'] },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: { 'state-change': '150ms', 'surface-enter': '200ms', 'surface-exit': '150ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out', 'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)', 'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)' },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+  }
+</style>
+<link rel="stylesheet" href="src/css/design-tokens.css"/>
+<link rel="stylesheet" href="src/css/app-shell.css"/>
 </head>
-<body class="bg-surface text-on-surface min-h-screen">
-  <!-- Sidebar -->
-  <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-low border-r border-outline-variant/30 transform -translate-x-full transition-transform duration-300" id="sidebar">
-    <div class="flex items-center justify-between px-6 py-4">
-      <span class="font-bold text-xl text-primary">Veylora</span>
-      <button id="closeSidebar" class="text-outline-variant hover:text-on-surface">
-        <span class="material-symbols-outlined">close</span>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="mobile-backdrop" class="ve-backdrop" onclick="closeMobileSidebar()"></div>
+
+  <aside id="app-sidebar" class="ve-sidebar">
+    <div class="ve-sidebar-brand">
+      <a href="dashboard.html" class="ve-brand-link">
+        <img src="src/assets/veylora-logo.png" alt="VEYLORA" class="ve-brand-logo"/>
+        <div class="ve-brand-text">
+          <span class="ve-brand-name">VEYLORA</span>
+          <span class="ve-brand-admin">ADMIN</span>
+        </div>
+      </a>
+      <button id="mobile-close-btn" type="button" aria-label="Close navigation" class="ve-mobile-close">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
       </button>
     </div>
-    <nav class="px-4 py-2 space-y-1">
-      <a href="dashboard.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
-        <span class="material-symbols-outlined">dashboard</span>
-        Dashboard
+
+    <nav aria-label="Primary navigation" class="ve-sidebar-nav">
+      <a href="dashboard.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+        <span class="ve-sidebar-label">Overview</span>
       </a>
-      <a href="products.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
-        <span class="material-symbols-outlined">inventory_2</span>
-        Products
+      <a href="products.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+        <span class="ve-sidebar-label">Products</span>
       </a>
-      <a href="categories.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-on-primary">
-        <span class="material-symbols-outlined">category</span>
-        Categories
+      <a href="categories.html" class="ve-sidebar-item ve-sidebar-item--active" aria-current="page">
+        <span class="material-symbols-outlined" aria-hidden="true">category</span>
+        <span class="ve-sidebar-label">Categories</span>
       </a>
-      <a href="aesthetics.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
-        <span class="material-symbols-outlined">style</span>
-        Aesthetics
+      <a href="aesthetics.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="ve-sidebar-label">Aesthetics &amp; Collections</span>
       </a>
-      <a href="settings.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
-        <span class="material-symbols-outlined">settings</span>
-        Settings
+      <a href="settings.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+        <span class="ve-sidebar-label">Settings</span>
       </a>
     </nav>
-    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-outline-variant/30">
-      <button id="logoutBtn" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-red-400 hover:bg-red-400/10 transition-colors">
-        <span class="material-symbols-outlined">logout</span>
-        Sign Out
-      </button>
-    </div>
+
+    <div class="ve-sidebar-bottom" id="sidebar-bottom"></div>
   </aside>
 
-  <div id="overlay" class="fixed inset-0 z-40 bg-black/50 hidden" onclick="toggleSidebar()"></div>
-
-  <div class="flex-1 pl-0 lg:pl-64 p-6">
-    <header class="flex items-center justify-between mb-6">
-      <div>
-        <button id="openSidebar" class="lg:hidden text-outline-variant">
-          <span class="material-symbols-outlined text-2xl">menu</span>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="ve-header">
+      <div class="ve-header-left">
+        <button id="sidebar-toggle-btn" type="button" aria-label="Toggle sidebar" class="ve-header-toggle">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
-        <h1 class="text-2xl font-bold text-on-surface">Categories</h1>
+        <nav aria-label="Breadcrumb" class="ve-breadcrumb">
+          <a href="dashboard.html" class="hover:text-on-surface"><span class="text-body-sm text-muted">Overview</span></a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-lg text-on-surface">Categories</span>
+        </nav>
       </div>
-      <a href="#" id="addCategoryBtn" class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg hover:bg-primary-fixed transition-colors text-sm font-medium">
-        <span class="material-symbols-outlined">add</span> Add Category
-      </a>
+      <div class="ve-header-right">
+        <button type="button" aria-label="Notifications" class="ve-header-action">
+          <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+        </button>
+        <a href="account-profile.html" aria-label="Admin profile" class="ve-header-profile" id="header-profile">AM</a>
+      </div>
     </header>
 
-    <!-- Category Form (hidden by default) -->
-    <div id="categoryFormContainer" class="hidden mb-6 bg-surface-container-low border border-outline-variant/30 rounded-xl p-6">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-bold text-on-surface flex items-center gap-2">
-          <span class="material-symbols-outlined text-primary">edit</span>
-          <span id="formTitle">Add Category</span>
-        </h3>
-        <button type="button" id="cancelCategoryBtn" class="text-outline-variant hover:text-on-surface">
-          <span class="material-symbols-outlined">close</span>
+    <main id="main-content" class="ve-main">
+      <div class="ve-page-header">
+        <div>
+          <div class="flex items-center gap-3">
+            <h1 class="ve-page-title">Categories</h1>
+            <span id="cat-total-badge" class="px-2.5 py-0.5 rounded-full bg-neutral-container text-on-neutral-container"><span class="font-label text-label-sm tabular-nums">0 total</span></span>
+          </div>
+          <p class="ve-page-subtitle">Organise your fashion catalogue.</p>
+        </div>
+        <button type="button" id="btn-add-category" class="ve-btn-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg">Add Category</span>
         </button>
       </div>
-      <form id="categoryForm" class="space-y-4">
-        <input type="hidden" id="categoryId"/>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">Name <span class="text-red-400">*</span></label>
-            <input type="text" id="formName" required
-              class="w-full bg-surface-container-low border border-outline-variant/50 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:outline-none"
-              placeholder="e.g. Men"/>
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">Slug <span class="text-red-400">*</span></label>
-            <input type="text" id="formSlug" required
-              class="w-full bg-surface-container-low border border-outline-variant/50 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:outline-none"
-              placeholder="e.g. men"/>
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">Description</label>
-            <textarea id="formDescription" rows="3"
-              class="w-full bg-surface-container-low border border-outline-variant/50 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:outline-none"
-              placeholder="Category description…"></textarea>
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">Image URL</label>
-            <input type="url" id="formImageUrl"
-              class="w-full bg-surface-container-low border border-outline-variant/50 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:outline-none"
-              placeholder="https://..."/>
-            <p class="text-[10px] text-outline-variant mt-1">Category banner image URL.</p>
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">Sort Order</label>
-            <input type="number" id="formSortOrder" value="0" min="0"
-              class="w-full bg-surface-container-low border border-outline-variant/50 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:outline-none"/>
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">SEO Title</label>
-            <input type="text" id="formSeoTitle"
-              class="w-full bg-surface-container-low border border-outline-variant/50 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:outline-none"
-              placeholder="SEO page title"/>
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-sm font-medium text-on-surface-variant mb-1">SEO Description</label>
-            <textarea id="formSeoDescription" rows="2"
-              class="w-full bg-surface-container-low border border-outline-variant/50 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:outline-none"
-              placeholder="SEO meta description"></textarea>
-          </div>
-          <div class="md:col-span-2 flex items-center gap-3 pt-4 border-t border-outline-variant/20">
-            <label class="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" id="formIsActive" checked/> <span class="text-sm text-on-surface">Active (visible on website)</span>
-            </label>
-          </div>
+      <!-- Success Banner -->
+      <div id="cat-success-banner" class="hidden rounded border border-success/40 bg-success-container text-on-success-container p-3.5 flex items-center justify-between gap-3" role="status">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg">Category saved successfully.</span>
         </div>
+        <button type="button" aria-label="Dismiss notification" class="p-1 rounded hover:bg-surface/20">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </div>
 
-        <div class="md:col-span-2 flex justify-end gap-3 mt-6">
-          <button type="button" id="resetCategoryBtn" class="px-6 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">Cancel</button>
-          <button type="submit" id="saveCategoryBtn" class="px-6 py-2 rounded-lg bg-primary text-on-primary hover:bg-primary-fixed transition-colors">Save Category</button>
+      <!-- Toolbar -->
+      <section class="ve-card p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="relative flex-1 max-w-md">
+          <span class="material-symbols-outlined text-[18px] text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" id="cat-search" placeholder="Search categories by name or slug..." aria-label="Search categories"
+            class="w-full rounded bg-surface-elevated border border-border pl-10 pr-3 py-2 text-body-md text-on-surface placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"/>
         </div>
-      </form>
-    </div>
+        <div class="flex items-center gap-gutter-sm">
+          <select id="cat-filter-status" aria-label="Filter by status"
+            class="rounded bg-surface-elevated border border-border px-3 py-2 text-body-sm text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <option>All Statuses</option>
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+      </section>
 
-    <!-- Confirmation Modal -->
-    <div id="confirmModal" class="fixed inset-0 z-[100] hidden" aria-hidden="true">
-      <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" onclick="closeConfirmModal()"></div>
-      <div class="fixed inset-0 z-10 flex items-center justify-center">
-        <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-8 w-full max-w-sm shadow-2xl">
-          <h3 class="font-bold text-on-surface mb-2">Confirm Action</h3>
-          <p id="confirmMessage" class="text-outline text-sm mb-6">Are you sure?</p>
-          <div class="flex justify-end gap-3">
-            <button type="button" id="confirmCancelBtn" class="px-6 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors">Cancel</button>
-            <button type="button" id="confirmDeleteBtn" class="px-6 py-2 rounded-lg bg-red-500 text-on-red-500 hover:bg-red-500 transition-colors">Delete</button>
-          </div>
+      <!-- Categories Table -->
+      <div id="cat-table-wrap" class="ve-card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="ve-table">
+            <thead class="bg-surface-elevated border-b border-border">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase">Category Name</span></th>
+                <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase">Slug</span></th>
+                <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase">Description</span></th>
+                <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase">Products</span></th>
+                <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase">Status</span></th>
+                <th scope="col" class="px-gutter-md py-3 text-right"><span class="font-label text-label-sm uppercase">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="cat-table-body" class="divide-y divide-border-subtle">
+              <tr><td colspan="6" class="px-gutter-md py-8 text-center text-muted">Loading categories…</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </div>
 
-    <!-- Categories Table -->
-    <div class="bg-surface-container-low border border-outline-variant/30 rounded-xl overflow-hidden">
-      <table class="w-full text-left">
-        <thead class="bg-surface-container-high/50">
-          <tr>
-            <th class="px-6 py-3 text-xs font-medium text-outline uppercase">Image</th>
-            <th class="px-6 py-3 text-xs font-medium text-outline uppercase">Name</th>
-            <th class="px-6 py-3 text-xs font-medium text-outline uppercase">Slug</th>
-            <th class="px-6 py-3 text-xs font-medium text-outline uppercase">Status</th>
-            <th class="px-6 py-3 text-xs font-medium text-outline uppercase">Sort</th>
-            <th class="px-6 py-3 text-xs font-medium text-outline uppercase text-right">Actions</th>
-          </tr>
-        </thead>
-        <tbody id="categoriesTableBody" class="divide-y divide-outline-variant/20">
-          <tr><td colspan="6" class="px-6 py-8 text-center text-outline">Loading categories…</td></tr>
-        </tbody>
-      </table>
-      <div id="noCategories" class="hidden px-6 py-8 text-center text-outline">
-        No categories found.
+      <!-- Empty State -->
+      <div id="cat-empty-wrap" class="hidden bg-surface border border-border rounded-md p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+        <span class="w-12 h-12 rounded-full bg-surface-elevated border border-border flex items-center justify-center text-primary">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">category</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-headline-md text-on-surface">No categories configured</h2>
+          <p class="text-body-sm text-muted mt-1">Create your first category to organise VEYLORA fashion listings.</p>
+        </div>
+        <button type="button" id="btn-empty-add-category" class="inline-flex items-center gap-2 px-gutter-md py-2.5 rounded bg-primary text-on-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg">Add Category</span>
+        </button>
       </div>
-    </div>
 
-    <!-- Toast Container -->
-    <div id="toastContainer" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2"></div>
+    </main>
   </div>
+
+  <!-- Add / Edit Category Modal -->
+  <dialog id="category-modal" class="ve-dialog" aria-labelledby="cat-modal-title">
+    <header class="flex items-center justify-between pb-3 mb-gutter-md border-b border-border">
+      <h2 id="cat-modal-title" class="font-headline text-headline-md text-on-surface">Add / Edit Category</h2>
+      <button type="button" aria-label="Close" class="p-1 rounded text-muted hover:text-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form id="category-form" class="flex flex-col gap-gutter-md" novalidate>
+      <input type="hidden" id="cat-field-id"/>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Category Name <span class="text-error">*</span></span>
+          <input id="cat-field-name" type="text" required class="ve-input"/>
+          <span id="cat-err-name" class="ve-error-msg">Category name is required.</span>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Slug <span class="text-error">*</span></span>
+          <input id="cat-field-slug" type="text" required class="ve-input font-mono text-mono-sm"/>
+          <span id="cat-err-slug" class="ve-error-msg">Slug is required.</span>
+        </label>
+      </div>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-lg text-on-surface">Description</span>
+        <textarea id="cat-field-description" rows="2" class="ve-input"></textarea>
+      </label>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">SEO Title</span>
+          <input id="cat-field-seo-title" type="text" class="ve-input"/>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Status</span>
+          <select id="cat-field-status" class="ve-select">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </label>
+      </div>
+      <label class="flex flex-col gap-1">
+        <span class="font-label text-label-lg text-on-surface">SEO Description</span>
+        <textarea id="cat-field-seo-desc" rows="2" class="ve-input"></textarea>
+      </label>
+      <footer class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" class="px-gutter-md py-2 rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-hover">Cancel</button>
+        <button type="submit" class="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg">Save Category</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Delete Category Confirmation Modal -->
+  <dialog id="cat-delete-modal" class="ve-dialog" role="alertdialog" aria-labelledby="cat-del-title">
+    <h2 id="cat-del-title" class="font-headline text-headline-md text-on-surface mb-2">Delete Category?</h2>
+    <p class="text-body-md text-muted mb-gutter-lg">Removing <strong id="cat-del-name" class="text-on-surface">this category</strong> will unassign its associated products until reassigned.</p>
+    <footer class="flex items-center justify-end gap-2">
+      <button type="button" id="cat-delete-cancel" class="px-gutter-md py-2 rounded border border-border bg-surface text-on-surface font-label text-label-lg hover:bg-surface-hover">Cancel</button>
+      <button type="button" id="cat-delete-confirm" class="px-gutter-md py-2 rounded bg-error text-on-error font-label text-label-lg hover:opacity-90">Delete Category</button>
+    </footer>
+  </dialog>
 
   <script src="src/js/config.js" data-api-base=""></script>
   <script src="src/js/api.js"></script>
   <script src="src/js/auth.js"></script>
   <script>
-    requireAuth();
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const closeBtn = document.getElementById('mobile-close-btn');
 
-    // --- State ---
-    let categories = [];
-    let editingId = null;
-    let confirmCallback = null;
-
-    // --- Elements ---
-    const formContainer = document.getElementById('categoryFormContainer');
-    const form = document.getElementById('categoryForm');
-    const addBtn = document.getElementById('addCategoryBtn');
-    const cancelBtn = document.getElementById('cancelCategoryBtn');
-    const resetBtn = document.getElementById('resetCategoryBtn');
-    const formTitle = document.getElementById('formTitle');
-    const tbody = document.getElementById('categoriesTableBody');
-    const noCategoriesEl = document.getElementById('noCategories');
-
-    // --- Confirm Modal ---
-    const confirmModal = document.getElementById('confirmModal');
-    const confirmMessage = document.getElementById('confirmMessage');
-    const confirmCancelBtn = document.getElementById('confirmCancelBtn');
-    const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
-
-    function showConfirm(message, onConfirm) {
-      confirmMessage.textContent = message;
-      confirmCallback = onConfirm;
-      confirmModal.classList.remove('hidden');
-      confirmModal.setAttribute('aria-hidden', 'false');
-    }
-    function closeConfirmModal() {
-      confirmModal.classList.add('hidden');
-      confirmModal.setAttribute('aria-hidden', 'true');
-      confirmCallback = null;
-    }
-    confirmCancelBtn.addEventListener('click', closeConfirmModal);
-    confirmDeleteBtn.addEventListener('click', () => {
-      if (confirmCallback) confirmCallback();
-      closeConfirmModal();
-    });
-
-    // --- Toast ---
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const bg = type === 'error' ? 'bg-red-500/90' : 'bg-primary/90';
-      const textColor = type === 'error' ? 'text-on-red-500' : 'text-on-primary';
-      toast.className = `px-4 py-3 rounded-lg shadow-xl ${bg} ${textColor} text-sm font-medium min-w-[200px]`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
-    }
-
-    // --- Auth ---
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      logout();
-    });
-
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('-translate-x-full');
-      document.getElementById('overlay').classList.toggle('hidden');
-    }
-    document.getElementById('openSidebar').addEventListener('click', toggleSidebar);
-    document.getElementById('closeSidebar').addEventListener('click', toggleSidebar);
-
-    // --- Load Categories ---
-    async function loadCategories() {
-      try {
-        tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-outline">Loading categories…</td></tr>';
-        noCategoriesEl.classList.add('hidden');
-
-        categories = await api.get('/api/categories?active=false');
-        renderCategories();
-      } catch (err) {
-        tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-red-400">Failed to load categories.</td></tr>';
-        showToast('Failed to load categories', 'error');
-      }
-    }
-
-    function renderCategories() {
-      tbody.innerHTML = '';
-      if (categories.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="px-6 py-8 text-center text-outline">No categories found.</td></tr>';
-        return;
-      }
-
-      categories.forEach(c => {
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-surface-container-high/30 transition-colors';
-        tr.innerHTML = `
-          <td class="px-6 py-4">
-            ${c.image_url ? `<img src="${c.image_url}" alt="${c.name}" class="w-8 h-8 object-cover rounded-lg"/>` : '<span class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center text-[10px] text-outline">—</span>'}
-          </td>
-          <td class="px-6 py-4">
-            <div class="font-medium text-on-surface truncate max-w-xs">${c.name}</div>
-          </td>
-          <td class="px-6 py-4">
-            <span class="text-xs text-outline-variant">${c.slug}</span>
-          </td>
-          <td class="px-6 py-4">
-            <span class="px-2 py-1 rounded-full text-xs font-medium ${c.is_active ? 'bg-green-500/10 text-green-500' : 'bg-red-500/10 text-red-500'}">
-              ${c.is_active ? 'Active' : 'Inactive'}
-            </span>
-          </td>
-          <td class="px-6 py-4">
-            <span class="text-xs text-outline">${c.sort_order || 0}</span>
-          </td>
-          <td class="px-6 py-4 text-right">
-            <button onclick="editCategory(${c.id})" class="text-primary hover:underline text-sm mr-3">Edit</button>
-            <button onclick="deleteCategory(${c.id})" class="text-red-400 hover:underline text-sm">Delete</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
+      toggleBtn.addEventListener('click', function () {
+        if (window.innerWidth < 1024) {
+          sidebar.classList.toggle('ve-sidebar--open');
+          backdrop.classList.toggle('hidden');
+        } else {
+          sidebar.classList.toggle('collapsed');
+        }
       });
-    }
+      function closeMobileSidebar() {
+        sidebar.classList.remove('ve-sidebar--open');
+        backdrop.classList.add('hidden');
+      }
+      closeBtn.addEventListener('click', closeMobileSidebar);
 
-    // --- Form Actions ---
-    addBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      editingId = null;
-      formTitle.textContent = 'Add Category';
-      form.reset();
-      document.getElementById('categoryId').value = '';
-      document.getElementById('formIsActive').checked = true;
-      document.getElementById('formSortOrder').value = '0';
-      formContainer.classList.remove('hidden');
-    });
+      // --- State ---
+      let categories = [];
+      let deleteTargetId = null;
+      let editTargetId = null;
 
-    cancelBtn.addEventListener('click', () => {
-      formContainer.classList.add('hidden');
-      editingId = null;
-    });
+      // --- Elements ---
+      const catSearch = document.getElementById('cat-search');
+      const catFilterStatus = document.getElementById('cat-filter-status');
+      const catTableBody = document.getElementById('cat-table-body');
+      const catTableWrap = document.getElementById('cat-table-wrap');
+      const catEmptyWrap = document.getElementById('cat-empty-wrap');
+      const catTotalBadge = document.getElementById('cat-total-badge');
 
-    resetBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      form.reset();
-      document.getElementById('formIsActive').checked = true;
-      document.getElementById('formSortOrder').value = '0';
-      editingId = null;
-      formTitle.textContent = 'Add Category';
-    });
+      function escapeHtml(text) {
+        const d = document.createElement('div');
+        d.textContent = text;
+        return d.innerHTML;
+      }
 
-    // --- Edit Category ---
-    window.editCategory = (id) => {
-      const c = categories.find(x => x.id === id);
-      if (!c) return;
-      editingId = id;
-      formTitle.textContent = 'Edit Category';
-      document.getElementById('categoryId').value = c.id;
-      document.getElementById('formName').value = c.name || '';
-      document.getElementById('formSlug').value = c.slug || '';
-      document.getElementById('formDescription').value = c.description || '';
-      document.getElementById('formImageUrl').value = c.image_url || '';
-      document.getElementById('formSortOrder').value = c.sort_order || 0;
-      document.getElementById('formSeoTitle').value = c.seo_title || '';
-      document.getElementById('formSeoDescription').value = c.seo_description || '';
-      document.getElementById('formIsActive').checked = c.is_active !== false;
-      formContainer.classList.remove('hidden');
-    };
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container') || (function () {
+          const c = document.createElement('div');
+          c.id = 'toast-container';
+          c.className = 've-toast-container';
+          document.body.appendChild(c);
+          return c;
+        })();
+        const toast = document.createElement('div');
+        toast.className = 've-toast ve-toast--' + type;
+        toast.style.background = type === 'error' ? 'var(--ve-error-container)' : 'var(--ve-success-container)';
+        toast.style.color = type === 'error' ? 'var(--ve-on-error-container)' : 'var(--ve-on-success-container)';
+        toast.style.borderColor = type === 'error' ? 'var(--ve-error)' : 'var(--ve-success)';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 200);
+        }, 3000);
+      }
 
-    // --- Delete Category ---
-    window.deleteCategory = async (id) => {
-      showConfirm('Delete this category? Products in this category will become uncategorized.', async () => {
+      // --- Auth ---
+      requireAuth().then(renderSidebarProfile).then(loadCategories);
+
+      async function renderSidebarProfile() {
         try {
-          await api.delete(`/api/categories/${id}`);
+          const res = await api.get('/api/auth/me');
+          const user = res && res.user ? res.user : null;
+          if (user) {
+            const initials = (user.name || user.email || 'AM').split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2) || 'AM';
+            const bottom = document.getElementById('sidebar-bottom');
+            bottom.innerHTML = `
+              <a href="account-profile.html" class="ve-sidebar-profile">
+                <span class="ve-avatar">${initials}</span>
+                <div class="ve-profile-info">
+                  <span class="ve-profile-name">${escapeHtml(user.name || user.email)}</span>
+                  <span class="ve-profile-email">${escapeHtml(user.email || '')}</span>
+                </div>
+              </a>
+              <a href="login.html" class="ve-sidebar-logout" onclick="event.preventDefault(); logout();">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span class="ve-sidebar-label">Logout</span>
+              </a>
+            `;
+            document.getElementById('header-profile').textContent = initials;
+          }
+        } catch { /* best effort */ }
+      }
+
+      // --- Load Categories ---
+      async function loadCategories() {
+        try {
+          catTableBody.innerHTML = '<tr><td colspan="6" class="px-gutter-md py-8 text-center text-muted">Loading categories…</td></tr>';
+          const res = await api.get('/api/categories?active=false');
+          categories = Array.isArray(res) ? res : (res.categories || []);
+          renderCategories();
+        } catch (err) {
+          console.error('Failed to load categories:', err);
+          catTableBody.innerHTML = '<tr><td colspan="6" class="px-gutter-md py-8 text-center text-error">Failed to load categories.</td></tr>';
+          showToast('Failed to load categories', 'error');
+        }
+      }
+
+      function renderCategories() {
+        const search = catSearch.value.toLowerCase();
+        const statusFilter = catFilterStatus.value;
+
+        const filtered = categories.filter(c => {
+          const matchSearch = !search ||
+            (c.name || '').toLowerCase().includes(search) ||
+            (c.slug || '').toLowerCase().includes(search);
+          let matchStatus = true;
+          if (statusFilter === 'Active') matchStatus = c.is_active !== false;
+          if (statusFilter === 'Inactive') matchStatus = c.is_active === false;
+          return matchSearch && matchStatus;
+        });
+
+        catTotalBadge.querySelector('span').textContent = categories.length + ' total';
+        catTableBody.innerHTML = '';
+
+        if (filtered.length === 0) {
+          catTableWrap.classList.add('hidden');
+          catEmptyWrap.classList.remove('hidden');
+          return;
+        }
+        catTableWrap.classList.remove('hidden');
+        catEmptyWrap.classList.add('hidden');
+
+        filtered.forEach(c => {
+          const active = c.is_active !== false;
+          const productCount = c.product_count !== undefined ? c.product_count : 0;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface-elevated/50 transition-colors duration-150 ease-out';
+          tr.innerHTML = `
+            <td class="px-gutter-md py-3.5"><span class="font-title text-title-md text-on-surface truncate" style="max-width:170px;" title="' + escapeHtml(c.name) + '">' + escapeHtml(c.name) + '</span></td>
+            <td class="px-gutter-md py-3.5"><span class="font-mono text-mono-sm text-muted truncate" style="max-width:150px;" title="' + escapeHtml(c.slug) + '">' + escapeHtml(c.slug) + '</span></td>
+            <td class="px-gutter-md py-3.5 max-w-xs"><p class="text-body-sm text-muted truncate" style="max-width:260px;" title="' + escapeHtml(c.description || '') + '">' + escapeHtml(c.description || '') + '</p></td>
+            <td class="px-gutter-md py-3.5"><a href="products.html" class="text-primary hover:underline tabular-nums"><span class="text-body-md">' + productCount + '</span></a></td>
+            <td class="px-gutter-md py-3.5"><span class="px-2.5 py-0.5 rounded-full ' + (active ? 'bg-success-container text-on-success-container' : 'bg-neutral-container text-on-neutral-container') + '"><span class="font-label text-label-sm">' + (active ? 'Active' : 'Inactive') + '</span></span></td>
+            <td class="px-gutter-md py-3.5 text-right">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="appEditCategory(' + c.id + ')" aria-label="Edit ' + escapeHtml(c.name) + '" class="p-1.5 rounded text-muted hover:text-on-surface hover:bg-surface-hover"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span></button>
+                <button type="button" onclick="appDeleteCategory(' + c.id + ', \'' + escapeHtml(c.name).replace(/'/g, "\\'") + '\')" aria-label="Delete ' + escapeHtml(c.name) + '" class="p-1.5 rounded text-muted hover:text-on-error-container hover:bg-error-container"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+              </div>
+            </td>
+          `;
+          catTableBody.appendChild(tr);
+        });
+      }
+
+      [catSearch, catFilterStatus].forEach(el => {
+        el.addEventListener('input', renderCategories);
+        el.addEventListener('change', renderCategories);
+      });
+
+      // --- Modals ---
+      const categoryModal = document.getElementById('category-modal');
+      const catForm = document.getElementById('category-form');
+      const catFieldId = document.getElementById('cat-field-id');
+      const catFieldName = document.getElementById('cat-field-name');
+      const catFieldSlug = document.getElementById('cat-field-slug');
+      const catFieldDescription = document.getElementById('cat-field-description');
+      const catFieldSeoTitle = document.getElementById('cat-field-seo-title');
+      const catFieldStatus = document.getElementById('cat-field-status');
+      const catFieldSeoDesc = document.getElementById('cat-field-seo-desc');
+      const catModalTitle = document.getElementById('cat-modal-title');
+
+      const catErrName = document.getElementById('cat-err-name');
+      const catErrSlug = document.getElementById('cat-err-slug');
+
+      function catShowError(id, show) {
+        document.getElementById(id).classList.toggle('visible', !!show);
+      }
+      function catClearErrors() {
+        catErrName.classList.remove('visible');
+        catErrSlug.classList.remove('visible');
+      }
+      function catSetFieldError(input, show) {
+        if (show) { input.classList.add('error'); input.setAttribute('aria-invalid', 'true'); }
+        else { input.classList.remove('error'); input.removeAttribute('aria-invalid'); }
+      }
+
+      document.getElementById('btn-add-category').addEventListener('click', function () {
+        editTargetId = null;
+        catModalTitle.textContent = 'Add Category';
+        catForm.reset();
+        catFieldId.value = '';
+        catFieldStatus.value = 'active';
+        catClearErrors();
+        categoryModal.showModal();
+      });
+      document.getElementById('btn-empty-add-category').addEventListener('click', function () {
+        document.getElementById('btn-add-category').click();
+      });
+
+      window.appEditCategory = function (id) {
+        const c = categories.find(x => x.id === id);
+        if (!c) return;
+        editTargetId = id;
+        catModalTitle.textContent = 'Edit Category';
+        catFieldId.value = c.id || '';
+        catFieldName.value = c.name || '';
+        catFieldSlug.value = c.slug || '';
+        catFieldDescription.value = c.description || '';
+        catFieldSeoTitle.value = c.seo_title || '';
+        catFieldStatus.value = c.is_active === false ? 'inactive' : 'active';
+        catFieldSeoDesc.value = c.seo_description || '';
+        catClearErrors();
+        categoryModal.showModal();
+      };
+
+      catForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        catClearErrors();
+        catSetFieldError(catFieldName, false);
+        catSetFieldError(catFieldSlug, false);
+
+        const data = {
+          name: catFieldName.value.trim(),
+          slug: catFieldSlug.value.trim(),
+          description: catFieldDescription.value.trim(),
+          seo_title: catFieldSeoTitle.value.trim() || null,
+          seo_description: catFieldSeoDesc.value.trim() || null,
+          is_active: catFieldStatus.value === 'active',
+        };
+
+        let valid = true;
+        if (!data.name) { catShowError('cat-err-name', true); catSetFieldError(catFieldName, true); valid = false; }
+        if (!data.slug) { catShowError('cat-err-slug', true); catSetFieldError(catFieldSlug, true); valid = false; }
+        if (!valid) return;
+
+        const btn = catForm.querySelector('button[type="submit"]');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Saving…';
+
+        try {
+          if (editTargetId) {
+            await api.put('/api/categories/' + editTargetId, data);
+          } else {
+            await api.post('/api/categories', data);
+          }
+          categoryModal.close();
+          showToast('Category saved');
+          document.getElementById('cat-success-banner').classList.remove('hidden');
+          loadCategories();
+        } catch (err) {
+          showToast(err.message || 'Save failed', 'error');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = orig;
+        }
+      });
+
+      // --- Delete ---
+      const catDeleteModal = document.getElementById('cat-delete-modal');
+      const catDelName = document.getElementById('cat-del-name');
+      window.appDeleteCategory = function (id, name) {
+        deleteTargetId = id;
+        catDelName.textContent = name;
+        catDeleteModal.showModal();
+      };
+      document.getElementById('cat-delete-cancel').addEventListener('click', function () { catDeleteModal.close(); });
+      catDeleteModal.addEventListener('click', function (e) { if (e.target === catDeleteModal) catDeleteModal.close(); });
+      document.getElementById('cat-delete-confirm').addEventListener('click', async function () {
+        if (!deleteTargetId) return;
+        catDeleteModal.close();
+        try {
+          await api.delete('/api/categories/' + deleteTargetId);
           showToast('Category deleted');
           loadCategories();
         } catch (err) {
           showToast(err.message || 'Delete failed', 'error');
+        } finally {
+          deleteTargetId = null;
         }
       });
-    };
 
-    // --- Save Category ---
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+      // Close modals on backdrop click
+      categoryModal.addEventListener('click', function (e) { if (e.target === categoryModal) categoryModal.close(); });
 
-      const data = {
-        name: document.getElementById('formName').value,
-        slug: document.getElementById('formSlug').value,
-        description: document.getElementById('formDescription').value,
-        image_url: document.getElementById('formImageUrl').value,
-        sort_order: parseInt(document.getElementById('formSortOrder').value) || 0,
-        seo_title: document.getElementById('formSeoTitle').value || null,
-        seo_description: document.getElementById('formSeoDescription').value || null,
-        is_active: document.getElementById('formIsActive').checked,
-      };
-
-      if (!data.name || !data.slug) {
-        showToast('Name and slug are required', 'error');
-        return;
-      }
-
-      try {
-        const btn = document.getElementById('saveCategoryBtn');
-        const originalText = btn.textContent;
-        btn.textContent = 'Saving…';
-        btn.disabled = true;
-
-        if (editingId) {
-          await api.put(`/api/categories/${editingId}`, data);
-          showToast('Category updated');
-        } else {
-          await api.post('/api/categories', data);
-          showToast('Category created');
-        }
-
-        formContainer.classList.add('hidden');
-        editingId = null;
-        loadCategories();
-      } catch (err) {
-        showToast(err.message || 'Save failed', 'error');
-      } finally {
-        const btn = document.getElementById('saveCategoryBtn');
-        btn.textContent = 'Save Category';
-        btn.disabled = false;
-      }
-    });
-
-    loadCategories();
+    })();
   </script>
+
 </body>
 </html>

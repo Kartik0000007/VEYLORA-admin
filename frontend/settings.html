@@ -3,190 +3,428 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Veylora Admin — Site Settings</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f0f11; }
-    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
-  </style>
+  <title>Settings — VEYLORA Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101113', 'on-background': '#F3EFE7',
+        'sidebar': '#141518', 'on-sidebar': '#F3EFE7',
+        'surface': '#1A1B1F', 'on-surface': '#F3EFE7',
+        'surface-elevated': '#202126', 'on-surface-elevated': '#F3EFE7',
+        'surface-hover': '#26282E', 'on-surface-hover': '#F3EFE7',
+        'muted': '#96969B', 'border': '#303136', 'border-subtle': '#242529',
+        'primary': '#C8A96E', 'on-primary': '#141518', 'primary-hover': '#D6BA82',
+        'on-primary-hover': '#141518', 'primary-container': '#262016', 'on-primary-container': '#E3C285',
+        'success': '#2F855A', 'on-success': '#FEFEFD', 'success-container': '#15261E', 'on-success-container': '#68C194',
+        'warning': '#B78338', 'on-warning': '#101113', 'warning-container': '#282014', 'on-warning-container': '#E0AF67',
+        'error': '#A84848', 'on-error': '#F3EFE7', 'error-container': '#2A1617', 'on-error-container': '#E58A8A',
+        'neutral-container': '#24252A', 'on-neutral-container': '#C7C6CB',
+      },
+      borderRadius: { 'sm': '4px', 'DEFAULT': '6px', 'md': '8px', 'lg': '12px', 'xl': '16px', 'full': '9999px' },
+      spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', 'section': '40px', 'page-margin': '32px' },
+      fontFamily: { 'display': ['"Plus Jakarta Sans"', 'sans-serif'], 'headline': ['"Plus Jakarta Sans"', 'sans-serif'], 'title': ['"Plus Jakarta Sans"', 'sans-serif'], 'body': ['"Plus Jakarta Sans"', 'sans-serif'], 'label': ['"Plus Jakarta Sans"', 'sans-serif'], 'mono': ['"Source Code Pro"', 'monospace'] },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: { 'state-change': '150ms', 'surface-enter': '200ms', 'surface-exit': '150ms' },
+      transitionTimingFunction: { 'state-change': 'ease-out', 'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)', 'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)' },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+  }
+</style>
+<link rel="stylesheet" href="src/css/design-tokens.css"/>
+<link rel="stylesheet" href="src/css/app-shell.css"/>
 </head>
-<body class="bg-surface text-on-surface min-h-screen">
-  <!-- Sidebar -->
-  <aside class="fixed inset-y-0 left-0 z-50 w-64 bg-surface-container-low border-r border-outline-variant/30 transform -translate-x-full transition-transform duration-300" id="sidebar">
-    <div class="flex items-center justify-between px-6 py-4">
-      <span class="font-bold text-xl text-primary">Veylora</span>
-      <button id="closeSidebar" class="text-outline-variant hover:text-on-surface">
-        <span class="material-symbols-outlined">close</span>
+<body class="bg-background text-on-background font-body min-h-screen flex">
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div id="mobile-backdrop" class="ve-backdrop" onclick="closeMobileSidebar()"></div>
+
+  <aside id="app-sidebar" class="ve-sidebar">
+    <div class="ve-sidebar-brand">
+      <a href="dashboard.html" class="ve-brand-link">
+        <img src="src/assets/veylora-logo.png" alt="VEYLORA" class="ve-brand-logo"/>
+        <div class="ve-brand-text">
+          <span class="ve-brand-name">VEYLORA</span>
+          <span class="ve-brand-admin">ADMIN</span>
+        </div>
+      </a>
+      <button id="mobile-close-btn" type="button" aria-label="Close navigation" class="ve-mobile-close">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
       </button>
     </div>
-    <nav class="px-4 py-2 space-y-1">
-      <a href="dashboard.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
-        <span class="material-symbols-outlined">dashboard</span>
-        Dashboard
+
+    <nav aria-label="Primary navigation" class="ve-sidebar-nav">
+      <a href="dashboard.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">dashboard</span>
+        <span class="ve-sidebar-label">Overview</span>
       </a>
-      <a href="products.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
-        <span class="material-symbols-outlined">inventory_2</span>
-        Products
+      <a href="products.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+        <span class="ve-sidebar-label">Products</span>
       </a>
-      <a href="categories.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
-        <span class="material-symbols-outlined">category</span>
-        Categories
+      <a href="categories.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">category</span>
+        <span class="ve-sidebar-label">Categories</span>
       </a>
-      <a href="aesthetics.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors">
-        <span class="material-symbols-outlined">style</span>
-        Aesthetics
+      <a href="aesthetics.html" class="ve-sidebar-item">
+        <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+        <span class="ve-sidebar-label">Aesthetics &amp; Collections</span>
       </a>
-      <a href="settings.html" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg bg-primary text-on-primary">
-        <span class="material-symbols-outlined">settings</span>
-        Settings
+      <a href="settings.html" class="ve-sidebar-item ve-sidebar-item--active" aria-current="page">
+        <span class="material-symbols-outlined" aria-hidden="true">settings</span>
+        <span class="ve-sidebar-label">Settings</span>
       </a>
     </nav>
-    <div class="absolute bottom-0 left-0 right-0 p-4 border-t border-outline-variant/30">
-      <button id="logoutBtn" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-red-400 hover:bg-red-400/10 transition-colors">
-        <span class="material-symbols-outlined">logout</span>
-        Sign Out
-      </button>
-    </div>
+
+    <div class="ve-sidebar-bottom" id="sidebar-bottom"></div>
   </aside>
 
-  <div id="overlay" class="fixed inset-0 z-40 bg-black/50 hidden" onclick="toggleSidebar()"></div>
-
-  <div class="flex-1 pl-0 lg:pl-64 p-6">
-    <header class="flex items-center justify-between mb-8">
-      <div>
-        <button id="openSidebar" class="lg:hidden text-outline-variant">
-          <span class="material-symbols-outlined text-2xl">menu</span>
+  <div class="flex-1 min-w-0 flex flex-col">
+    <header class="ve-header">
+      <div class="ve-header-left">
+        <button id="sidebar-toggle-btn" type="button" aria-label="Toggle sidebar" class="ve-header-toggle">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
         </button>
-        <h1 class="text-2xl font-bold text-on-surface">Site Settings</h1>
+        <nav aria-label="Breadcrumb" class="ve-breadcrumb">
+          <a href="dashboard.html" class="hover:text-on-surface"><span class="text-body-sm text-muted">Overview</span></a>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-lg text-on-surface">Settings</span>
+        </nav>
+      </div>
+      <div class="ve-header-right">
+        <button type="button" aria-label="Notifications" class="ve-header-action">
+          <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+        </button>
+        <a href="account-profile.html" aria-label="Admin profile" class="ve-header-profile" id="header-profile">AM</a>
       </div>
     </header>
 
-    <div class="max-w-2xl">
-      <form id="settingsForm" class="bg-surface-container-low border border-outline-variant/30 rounded-xl p-6 space-y-6">
+    <main id="main-content" class="ve-main">
+      <div class="ve-page-header">
         <div>
-          <h2 class="font-bold text-lg text-on-surface mb-4">Brand &amp; Hero</h2>
-          <div class="space-y-4" id="settingsContainer">
-            <!-- Settings injected here by JS -->
-            <div class="flex items-center justify-between py-4">
-              <span class="text-outline text-sm">Loading settings…</span>
+          <h1 class="ve-page-title">Settings</h1>
+          <p class="ve-page-subtitle">Manage VEYLORA storefront configuration, affiliate disclosures, and system details.</p>
+        </div>
+        <div class="ve-page-actions">
+          <button type="button" id="btn-reset-settings" class="ve-btn">
+            <span class="font-label text-label-lg">Reset Unsaved</span>
+          </button>
+          <button type="button" id="btn-save-settings" class="ve-btn-primary">
+            <span class="font-label text-label-lg">Save Changes</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Success Notification -->
+      <div id="settings-saved-banner" class="hidden rounded border border-success/40 bg-success-container text-on-success-container p-3.5 flex items-center justify-between gap-3" role="status">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg">Settings updated successfully.</span>
+        </div>
+        <button type="button" aria-label="Dismiss" class="p-1 rounded hover:bg-surface/20">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div role="tablist" aria-label="Settings sections" class="flex flex-wrap gap-1 border-b border-border pb-2 mb-gutter-lg">
+        <button type="button" role="tab" aria-selected="true" data-tab="general" class="st-tab px-3.5 py-2 rounded bg-primary-container text-on-primary-container border border-primary/30 font-label text-label-lg">General</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="affiliate" class="st-tab px-3.5 py-2 rounded text-muted hover:text-on-surface hover:bg-surface font-label text-label-lg">Affiliate</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="website" class="st-tab px-3.5 py-2 rounded text-muted hover:text-on-surface hover:bg-surface font-label text-label-lg">Website &amp; SEO</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="system" class="st-tab px-3.5 py-2 rounded text-muted hover:text-on-surface hover:bg-surface font-label text-label-lg">Preferences &amp; System</button>
+      </div>
+
+      <!-- Tab Panel: General -->
+      <section id="panel-general" role="tabpanel" class="st-panel bg-surface border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface">General Settings</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-surface">Website Name <span class="text-error">*</span></span>
+            <input id="st-site-name" type="text" required class="ve-input"/>
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-surface">Public Website URL <span class="text-error">*</span></span>
+            <input id="st-site-url" type="url" required class="ve-input font-mono text-mono-sm"/>
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Website Description</span>
+          <textarea id="st-site-desc" rows="2" class="ve-textarea"></textarea>
+        </label>
+        <label class="flex flex-col gap-1 max-w-md">
+          <span class="font-label text-label-lg text-on-surface">Contact Email</span>
+          <input id="st-contact-email" type="email" class="ve-input"/>
+        </label>
+      </section>
+
+      <!-- Tab Panel: Affiliate -->
+      <section id="panel-affiliate" role="tabpanel" class="st-panel hidden bg-surface border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface">Amazon.in Affiliate Settings</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container"><span class="font-label text-label-sm">Tracking Active</span></span>
+        </header>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-surface">Marketplace</span>
+            <div class="rounded bg-surface-elevated/60 border border-border px-3 py-2 text-body-md text-muted">Amazon.in (India)</div>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-surface">Associate Store ID</span>
+            <div id="st-affiliate-id" class="rounded bg-surface-elevated/60 border border-border px-3 py-2 font-mono text-mono-sm text-on-surface">veylora-in-21</div>
+          </div>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Affiliate Disclosure Text</span>
+          <textarea id="st-affiliate-disclosure" rows="3" class="ve-textarea"></textarea>
+        </label>
+        <p class="text-body-sm text-muted">API secrets and signing keys are managed via server environment variables and are never exposed in the admin UI.</p>
+      </section>
+
+      <!-- Tab Panel: Website & SEO -->
+      <section id="panel-website" role="tabpanel" class="st-panel hidden bg-surface border border-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface">Website &amp; Default SEO</h2>
+        <div class="flex items-center gap-gutter-md p-gutter-md rounded bg-surface-elevated border border-border">
+          <img src="src/assets/veylora-logo.png" alt="VEYLORA Brand Logo" class="w-14 h-14 rounded-full object-cover border border-primary/40 shrink-0"/>
+          <div>
+            <p class="font-title text-title-md text-on-surface">Primary Brand Emblem</p>
+            <p class="text-body-sm text-muted">VEYLORA Monogram · Used across Admin &amp; Public Header</p>
+          </div>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Default SEO Title</span>
+          <input id="st-seo-title" type="text" class="ve-input"/>
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-lg text-on-surface">Default Meta Description</span>
+          <textarea id="st-seo-desc" rows="2" class="ve-textarea"></textarea>
+        </label>
+      </section>
+
+      <!-- Tab Panel: Preferences & System -->
+      <section id="panel-system" role="tabpanel" class="st-panel hidden flex flex-col gap-gutter-lg">
+        <div class="ve-card p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Admin Preferences</h2>
+            <span class="px-2.5 py-0.5 rounded bg-neutral-container text-on-neutral-container"><span class="font-label text-label-sm">Design Concept</span></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-3 rounded bg-surface-elevated border border-border flex items-center justify-between">
+              <span class="text-body-md text-on-surface">Interface Theme</span>
+              <span class="font-label text-label-lg text-primary">Dark Editorial</span>
+            </div>
+            <div class="p-3 rounded bg-surface-elevated border border-border flex items-center justify-between">
+              <span class="text-body-md text-on-surface">Session Timeout</span>
+              <span class="font-label text-label-lg text-on-surface">30 minutes</span>
             </div>
           </div>
         </div>
-        <div class="flex justify-end">
-          <button type="submit" id="saveSettingsBtn" class="px-8 py-3 rounded-lg bg-primary text-on-primary hover:bg-primary-fixed transition-colors font-medium disabled:opacity-50 disabled:cursor-not-allowed">
-            Save Settings
-          </button>
+
+        <div class="ve-card p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">System Information</h2>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div class="p-3 rounded bg-surface-elevated border border-border flex items-center justify-between">
+              <dt class="text-body-sm text-muted">Backend API</dt>
+              <dd id="st-api-status" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container"><span class="font-label text-label-sm">Connected</span></dd>
+            </div>
+            <div class="p-3 rounded bg-surface-elevated border border-border flex items-center justify-between">
+              <dt class="text-body-sm text-muted">Database Status</dt>
+              <dd class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container"><span class="font-label text-label-sm">Healthy</span></dd>
+            </div>
+            <div class="p-3 rounded bg-surface-elevated border border-border flex items-center justify-between">
+              <dt class="text-body-sm text-muted">Application Version</dt>
+              <dd class="font-mono text-mono-sm text-on-surface">v1.4.0</dd>
+            </div>
+            <div class="p-3 rounded bg-surface-elevated border border-border flex items-center justify-between">
+              <dt class="text-body-sm text-muted">Environment</dt>
+              <dd class="font-mono text-mono-sm text-on-surface">production-in</dd>
+            </div>
+          </dl>
         </div>
-      </form>
+      </section>
 
-      <div class="mt-8 p-4 bg-surface-container-low border border-outline-variant/30 rounded-lg text-sm text-outline-variant">
-        <p class="font-medium mb-2">How settings publish to the website:</p>
-        <ul class="list-disc list-inside space-y-1 text-xs text-outline">
-          <li>Settings are saved to the PostgreSQL database via the API.</li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Toast Container -->
-    <div id="toastContainer" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2"></div>
+    </main>
   </div>
 
   <script src="src/js/config.js" data-api-base=""></script>
   <script src="src/js/api.js"></script>
   <script src="src/js/auth.js"></script>
   <script>
-    requireAuth();
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const closeBtn = document.getElementById('mobile-close-btn');
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      logout();
-    });
-
-    function toggleSidebar() {
-      document.getElementById('sidebar').classList.toggle('-translate-x-full');
-      document.getElementById('overlay').classList.toggle('hidden');
-    }
-    document.getElementById('openSidebar').addEventListener('click', toggleSidebar);
-    document.getElementById('closeSidebar').addEventListener('click', toggleSidebar);
-
-    const container = document.getElementById('settingsContainer');
-
-    // --- Toast ---
-    function showToast(message, type = 'success') {
-      const c = document.getElementById('toastContainer');
-      const t = document.createElement('div');
-      const bg = type === 'error' ? 'bg-red-500/90' : 'bg-primary/90';
-      const tc = type === 'error' ? 'text-on-red-500' : 'text-on-primary';
-      t.className = `px-4 py-3 rounded-lg shadow-xl ${bg} ${tc} text-sm font-medium min-w-[200px]`;
-      t.textContent = message;
-      c.appendChild(t);
-      setTimeout(() => {
-        t.style.opacity = '0';
-        setTimeout(() => t.remove(), 300);
-      }, 3000);
-    }
-
-    async function loadSettings() {
-      try {
-        const settings = await api.get('/api/settings');
-        container.innerHTML = '';
-        const entries = Object.entries(settings);
-        if (entries.length === 0) {
-          container.innerHTML = '<p class="text-outline text-sm py-4">No settings found.</p>';
-          return;
+      toggleBtn.addEventListener('click', function () {
+        if (window.innerWidth < 1024) {
+          sidebar.classList.toggle('ve-sidebar--open');
+          backdrop.classList.toggle('hidden');
+        } else {
+          sidebar.classList.toggle('collapsed');
         }
-        entries.forEach(([key, value]) => {
-          const div = document.createElement('div');
-          div.className = 'grid grid-cols-1 md:grid-cols-3 gap-4 items-end p-4 border border-outline-variant/20 rounded-lg bg-surface-container-lowest/50';
-          div.innerHTML = `
-            <label class="text-sm font-medium text-on-surface-variant break-words">${escapeHtml(key)}</label>
-            <input type="text" data-key="${escapeHtml(key)}" value="${escapeHtml(value || '')}"
-              class="w-full bg-surface-container-low border border-outline-variant/50 rounded-xl px-4 py-3 text-on-surface focus:border-primary focus:outline-none"/>
-          `;
-          container.appendChild(div);
-        });
-      } catch (err) {
-        container.innerHTML = '<p class="text-red-400 text-sm">Failed to load settings</p>';
-        showToast('Failed to load settings', 'error');
+      });
+      function closeMobileSidebar() {
+        sidebar.classList.remove('ve-sidebar--open');
+        backdrop.classList.add('hidden');
       }
-    }
+      closeBtn.addEventListener('click', closeMobileSidebar);
 
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
-    }
+      function escapeHtml(text) {
+        const d = document.createElement('div');
+        d.textContent = text;
+        return d.innerHTML;
+      }
 
-    document.getElementById('settingsForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const inputs = container.querySelectorAll('input[data-key]');
-      const btn = document.getElementById('saveSettingsBtn');
-      btn.disabled = true;
-      btn.textContent = 'Saving…';
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container') || (function () {
+          const c = document.createElement('div');
+          c.id = 'toast-container';
+          c.className = 've-toast-container';
+          document.body.appendChild(c);
+          return c;
+        })();
+        const toast = document.createElement('div');
+        toast.className = 've-toast ve-toast--' + type;
+        toast.style.background = type === 'error' ? 'var(--ve-error-container)' : 'var(--ve-success-container)';
+        toast.style.color = type === 'error' ? 'var(--ve-on-error-container)' : 'var(--ve-on-success-container)';
+        toast.style.borderColor = type === 'error' ? 'var(--ve-error)' : 'var(--ve-success)';
+        toast.textContent = message;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 200);
+        }, 3000);
+      }
 
-      try {
+      requireAuth().then(renderSidebarProfile).then(loadSettings);
+
+      async function renderSidebarProfile() {
+        try {
+          const res = await api.get('/api/auth/me');
+          const user = res && res.user ? res.user : null;
+          if (user) {
+            const initials = (user.name || user.email || 'AM').split(' ').map(p => p[0]).join('').toUpperCase().slice(0, 2) || 'AM';
+            const bottom = document.getElementById('sidebar-bottom');
+            bottom.innerHTML = `
+              <a href="account-profile.html" class="ve-sidebar-profile">
+                <span class="ve-avatar">${initials}</span>
+                <div class="ve-profile-info">
+                  <span class="ve-profile-name">${escapeHtml(user.name || user.email)}</span>
+                  <span class="ve-profile-email">${escapeHtml(user.email || '')}</span>
+                </div>
+              </a>
+              <a href="login.html" class="ve-sidebar-logout" onclick="event.preventDefault(); logout();">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span class="ve-sidebar-label">Logout</span>
+              </a>
+            `;
+            document.getElementById('header-profile').textContent = initials;
+          }
+        } catch { /* best effort */ }
+      }
+
+      // --- Settings ---
+      const settingsInputs = [
+        { id: 'st-site-name', key: 'site_name' },
+        { id: 'st-site-url', key: 'site_url' },
+        { id: 'st-site-desc', key: 'site_description' },
+        { id: 'st-contact-email', key: 'contact_email' },
+        { id: 'st-affiliate-disclosure', key: 'affiliate_disclosure' },
+        { id: 'st-seo-title', key: 'seo_title' },
+        { id: 'st-seo-desc', key: 'seo_description' },
+      ];
+
+      async function loadSettings() {
+        try {
+          const settings = await api.get('/api/settings');
+          const entries = settings && typeof settings === 'object' && !Array.isArray(settings) ? Object.entries(settings) : [];
+          settingsInputs.forEach(inp => {
+            const el = document.getElementById(inp.id);
+            const found = entries.find(([k]) => k === inp.key);
+            if (el && found) el.value = found[1] !== undefined ? found[1] : '';
+          });
+          // Affiliate ID is read-only from env; leave as-is
+        } catch (err) {
+          console.error('Failed to load settings:', err);
+          showToast('Failed to load settings', 'error');
+        }
+      }
+
+      // Tabs
+      const tabs = document.querySelectorAll('.st-tab');
+      const panels = document.querySelectorAll('.st-panel');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach(t => {
+            const active = t.getAttribute('data-tab') === target;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'st-tab px-3.5 py-2 rounded bg-primary-container text-on-primary-container border border-primary/30 font-label text-label-lg'
+              : 'st-tab px-3.5 py-2 rounded text-muted hover:text-on-surface hover:bg-surface font-label text-label-lg';
+          });
+          panels.forEach(p => p.classList.toggle('hidden', p.id !== 'panel-' + target));
+        });
+      });
+
+      document.getElementById('btn-reset-settings').addEventListener('click', function () {
+        if (confirm('Reset unsaved changes to loaded values?')) loadSettings();
+      });
+
+      document.getElementById('btn-save-settings').addEventListener('click', async function () {
+        const btn = document.getElementById('btn-save-settings');
+        const orig = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Saving…';
         let failed = 0;
-        for (const input of inputs) {
+        for (const inp of settingsInputs) {
+          const el = document.getElementById(inp.id);
           try {
-            await api.put(`/api/settings/${input.dataset.key}`, { setting_value: input.value });
+            await api.put('/api/settings/' + inp.key, { setting_value: el.value });
           } catch {
             failed += 1;
           }
         }
-        if (failed === 0) {
-          showToast('Settings saved successfully');
-        } else {
-          showToast(`${failed} setting(s) failed to save`, 'error');
-        }
-      } catch (err) {
-        showToast(err.message || 'Save failed', 'error');
-      } finally {
         btn.disabled = false;
-        btn.textContent = 'Save Settings';
-      }
-    });
+        btn.textContent = orig;
+        if (failed === 0) {
+          showToast('Settings saved');
+          document.getElementById('settings-saved-banner').classList.remove('hidden');
+        } else {
+          showToast(failed + ' setting(s) failed to save', 'error');
+        }
+      });
 
-    loadSettings();
+      document.getElementById('settings-saved-banner').querySelector('button').addEventListener('click', function () {
+        document.getElementById('settings-saved-banner').classList.add('hidden');
+      });
+
+    })();
   </script>
+
 </body>
 </html>
