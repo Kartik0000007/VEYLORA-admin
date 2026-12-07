@@ -19,7 +19,7 @@
   const config = {
     API_BASE:
       dataApiBase ||
-      (isLocalhost ? 'http://localhost:5000' : window.location.origin),
+      (isLocalhost ? 'http://localhost:5000' : 'https://veylora-website-one.vercel.app'),
     COOKIE_NAME: 'veylora_session',
     CSRF_COOKIE_NAME: 'XSRF-TOKEN',
   };
