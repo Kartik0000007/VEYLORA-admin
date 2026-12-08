@@ -1,0 +1,593 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Overview — VEYLORA Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#101113',
+        'on-background': '#F3EFE7',
+        'sidebar': '#141518',
+        'on-sidebar': '#F3EFE7',
+        'surface': '#1A1B1F',
+        'on-surface': '#F3EFE7',
+        'surface-elevated': '#202126',
+        'on-surface-elevated': '#F3EFE7',
+        'surface-hover': '#26282E',
+        'on-surface-hover': '#F3EFE7',
+        'muted': '#96969B',
+        'border': '#303136',
+        'border-subtle': '#242529',
+        'primary': '#C8A96E',
+        'on-primary': '#141518',
+        'primary-hover': '#D6BA82',
+        'on-primary-hover': '#141518',
+        'primary-container': '#262016',
+        'on-primary-container': '#E3C285',
+        'success': '#2F855A',
+        'on-success': '#FEFEFD',
+        'success-container': '#15261E',
+        'on-success-container': '#68C194',
+        'warning': '#B78338',
+        'on-warning': '#101113',
+        'warning-container': '#282014',
+        'on-warning-container': '#E0AF67',
+        'error': '#A84848',
+        'on-error': '#F3EFE7',
+        'error-container': '#2A1617',
+        'on-error-container': '#E58A8A',
+        'neutral-container': '#24252A',
+        'on-neutral-container': '#C7C6CB',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" class="hidden fixed inset-0 bg-background/80 z-30 lg:hidden"></div>
+
+  <!-- Fixed Dark Vertical Sidebar -->
+  <aside id="app-sidebar" class="fixed lg:sticky top-0 left-0 z-40 w-64 min-h-[1024px] bg-sidebar text-on-sidebar border-r border-border flex flex-col justify-between shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="flex flex-col">
+      <!-- Brand Header -->
+      <div class="h-16 px-gutter-md border-b border-border flex items-center justify-between gap-2">
+        <a href="../overview/Overview.html" class="flex items-center gap-3 min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAg4lYiUpePq7r7OAAYPPvJiRQT3aZxmJL0ZDU8juA3SZGZlJ7I9iJwwR8AgEc5L872F_4rxFoR4KVd8ue4zip378JR3xWf0dwzT4Y7xXht6wzXK7LaSTld2QLIWktM9oWDgrE6ZbPX1SrvU769VuTkX4dcOom7nP_J_8cy3gZro4QPJBVH1zxun6mfkj6kWNlS8i0Oki2qyBAbXYhnImKdVaLXmHXnZSC9ezcSP9ZARvhlu47mktOJijsw" alt="VEYLORA" class="w-9 h-9 rounded-full object-cover border border-primary/40 shrink-0">
+          <div class="flex flex-col min-w-0 sidebar-label">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-sidebar tracking-widest">VEYLORA</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary uppercase">ADMIN</span>
+          </div>
+        </a>
+        <button id="mobile-close-btn" type="button" aria-label="Close navigation" class="lg:hidden p-1.5 rounded text-muted hover:text-on-sidebar">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav aria-label="Primary navigation" class="p-gutter-md flex flex-col gap-1">
+        <a href="../overview/Overview.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container border border-primary/30">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg sidebar-label">Overview</span>
+        </a>
+        <a href="../products/Products.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted hover:text-on-sidebar hover:bg-surface-elevated transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">inventory_2</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg sidebar-label">Products</span>
+        </a>
+        <a href="../categories/Categories.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted hover:text-on-sidebar hover:bg-surface-elevated transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">category</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg sidebar-label">Categories</span>
+        </a>
+        <a href="../aesthetics-collections/AestheticsCollections.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted hover:text-on-sidebar hover:bg-surface-elevated transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg sidebar-label">Aesthetics &amp; Collections</span>
+        </a>
+        <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-muted hover:text-on-sidebar hover:bg-surface-elevated transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg sidebar-label">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Bottom Admin Profile & Logout -->
+    <div class="p-gutter-md border-t border-border flex flex-col gap-2">
+      <a href="../account-profile/AccountProfile.html" class="flex items-center gap-3 px-3 py-2 rounded hover:bg-surface-elevated transition-colors duration-state-change">
+        <span class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container border border-primary/40 flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+        </span>
+        <div class="flex flex-col min-w-0 sidebar-label">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-sidebar truncate">Aarav Mehta</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-muted truncate">aarav@veylora.in</span>
+        </div>
+      </a>
+      <a href="../admin-login/AdminLogin.html" class="flex items-center gap-3 px-3 py-2 rounded text-muted hover:text-on-error-container hover:bg-error-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg sidebar-label">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Column -->
+  <div class="flex-1 min-w-0 flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 h-16 bg-sidebar border-b border-border px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button id="sidebar-toggle-btn" type="button" aria-label="Toggle sidebar" class="p-2 rounded border border-border bg-surface text-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+        </button>
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-body-sm text-muted">
+          <span data-design-text-token="body-sm">VEYLORA Admin</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Overview</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../products/Products.html" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded bg-surface border border-border text-muted hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+          <span data-design-text-token="body-sm" class="text-body-sm">Search catalogue</span>
+        </a>
+        <button type="button" aria-label="Notifications" class="relative p-2 rounded border border-border bg-surface text-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+        </button>
+        <a href="../account-profile/AccountProfile.html" aria-label="Admin profile" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container border border-primary/40 flex items-center justify-center">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">AM</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl max-w-7xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <!-- Page Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-background">Overview</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-muted mt-1">Your VEYLORA store at a glance.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="px-2.5 py-1 rounded bg-neutral-container text-on-neutral-container">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Sample Prototype Data</span>
+          </span>
+          <a href="../add-edit-product/AddEditProduct.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Product</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Metric Cards -->
+      <section aria-label="Catalogue summary metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-muted">Total Products</span>
+            <span class="w-9 h-9 rounded bg-surface-elevated border border-border flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            </span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">148</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-muted">Sample count</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-muted">Active Products</span>
+            <span class="w-9 h-9 rounded bg-success-container text-on-success-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            </span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">132</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-muted">89% published</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-muted">Featured Products</span>
+            <span class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">star</span>
+            </span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">18</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-muted">Curated spotlight</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-muted">Total Categories</span>
+            <span class="w-9 h-9 rounded bg-surface-elevated border border-border flex items-center justify-center text-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+            </span>
+          </header>
+          <div class="flex items-baseline justify-between gap-2">
+            <span data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">9</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-muted">7 active</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section C: Quick Actions -->
+      <section aria-label="Quick actions" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Quick Actions</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+          <a href="../add-edit-product/AddEditProduct.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-md p-gutter-md flex items-center justify-between gap-3 hover:border-primary/60 hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_box</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Add Product</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">New affiliate item</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="../products/Products.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-md p-gutter-md flex items-center justify-between gap-3 hover:border-primary/60 hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-surface-elevated border border-border text-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manage Products</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Edit &amp; publish</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="../categories/Categories.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-md p-gutter-md flex items-center justify-between gap-3 hover:border-primary/60 hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-surface-elevated border border-border text-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manage Categories</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Catalogue structure</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="../aesthetics-collections/AestheticsCollections.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-border rounded-md p-gutter-md flex items-center justify-between gap-3 hover:border-primary/60 hover:bg-surface-elevated transition-colors duration-state-change">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded bg-surface-elevated border border-border text-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              </span>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manage Collections</p>
+                <p data-design-text-token="body-sm" class="text-body-sm text-muted">Editorial edits</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-muted" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Main Dashboard Grid: Product Activity (8 cols) + Category Overview & System Status (4 cols) -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Section A: Product Activity -->
+        <section class="xl:col-span-8 bg-surface border border-border rounded-md overflow-hidden flex flex-col">
+          <header class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Product Activity</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-muted">Recently added and updated listings (sample data)</p>
+            </div>
+            <a href="../products/Products.html" class="text-primary hover:text-primary-hover">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View all</span>
+            </a>
+          </header>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-elevated border-b border-border">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3 text-muted min-w-[260px]"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Product</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Status</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Updated</span></th>
+                  <th scope="col" class="px-gutter-md py-3 text-muted text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm uppercase">Action</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border-subtle">
+                <tr class="hover:bg-surface-elevated/50 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDUa57feYHGUjXU2ntbb9qkR_2-GEmkAfgLr0hYE7CyLjqkqF8QwCBCNeoaI8iQMD4itFKTif263C_m3U9MiwnsTcdTVl4v6MilXH_D4ZdDt-okaPAc4KxjdeSGOvUj1awspjtye0_AlbZuvwAas1LlLw9e0muEKTE34iHSQ5LArFO_otzRLLXOHBpJlRphhgAmy1FffoLoGXueWVtlmFZ05fz8ru4iylZAd-v24rKiZfbdAjmzzrZFPA" alt="Ivory Raw Silk Kurta Set" class="w-10 h-10 rounded object-cover border border-border shrink-0">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ivory Raw Silk Kurta Set</p>
+                        <p data-design-text-token="body-sm" class="text-body-sm text-muted">Added · Fabindia Heritage</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Published</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">06 Dec 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <a href="../add-edit-product/AddEditProduct.html" aria-label="Edit Ivory Raw Silk Kurta Set" class="inline-flex items-center justify-center w-8 h-8 rounded text-muted hover:text-on-surface hover:bg-surface-hover">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-elevated/50 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8lEV-gZYhe3FOx74AM9BNP01As_Cw-Q-rL8MLklv4hfBrUJa2Hxb8ajYCs3QdDuO4L_4QezVr4jRiPc44aDaOFCdleTDrlplOdPzJFqQDjij-ueVSV56JfhsMwudUAmxcOb-7kZllx7TaTfBRbdV9FO4a43grlBeZwrxyEW6PGPbZfF7_C_RbKAE1XZCTGY011bx68g_jQfZemDZGhzYW5ux12z--LNs1iE_WCxCjuymDXBisApwe12JvJg" alt="Cognac Leather Structured Tote" class="w-10 h-10 rounded object-cover border border-border shrink-0">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Cognac Leather Structured Tote</p>
+                        <p data-design-text-token="body-sm" class="text-body-sm text-muted">Updated · Hidesign Atelier</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container border border-primary/30">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Featured</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">05 Dec 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <a href="../add-edit-product/AddEditProduct.html" aria-label="Edit Cognac Leather Structured Tote" class="inline-flex items-center justify-center w-8 h-8 rounded text-muted hover:text-on-surface hover:bg-surface-hover">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-elevated/50 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQ6gCPUJIF-rENQ_rrBsGc9NU6MjIuGZ9nebE5V4tCSfZVErHWaSZUHxtrA871jKfMToVRfZ4JTBfe8_C_k8t2YB46eLbD1XHLmS8eaQO9Cthyn1IGgk24g2LLoLywFk41Tp-HdDhCj1XJczJurosQb8yVdX-B2HhmiZs72EoQj8bUXTLwFzH2Nlhon6pnCJy3_tE6m6w50_7JmCXP6qlSDIDH7sOIp71hrtb2EXcTZZw7aeNwx3ROhxn3" alt="Handcrafted Pearl Gold Jhumkas" class="w-10 h-10 rounded object-cover border border-border shrink-0">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Handcrafted Pearl Gold Jhumkas</p>
+                        <p data-design-text-token="body-sm" class="text-body-sm text-muted">Added · Tribe Amrapali</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Draft</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">04 Dec 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <a href="../add-edit-product/AddEditProduct.html" aria-label="Edit Handcrafted Pearl Gold Jhumkas" class="inline-flex items-center justify-center w-8 h-8 rounded text-muted hover:text-on-surface hover:bg-surface-hover">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-elevated/50 transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3.5">
+                    <div class="flex items-center gap-3">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvlzR08PGOEqo-QvgLAStuGSmLn7DXerV8V5dt5eNJNSMiwB1Ad9LTdncEWVpb6kVdlFgSeWEFxKabPzO-9xwN5aeRQLmOPcky1hjpX0ZzcnZT8Cx9-KPmEwZcUzbmBV9xN0AJxxTUgiM8FogugwGR7Fgdr3tHGHJxSsc6qyxXL0D5dXetNfSU5Fn3XrXLS8-Bl3wrxoaE_a37gppo_Yk01UnWTD6_XQXDEqw5n77TNbqq8aS7BapabEYBJg" alt="Sand Linen Double-Breasted Blazer" class="w-10 h-10 rounded object-cover border border-border shrink-0">
+                      <div>
+                        <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sand Linen Double-Breasted Blazer</p>
+                        <p data-design-text-token="body-sm" class="text-body-sm text-muted">Updated · Nicobar Studio</p>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Unavailable</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-md py-3.5">
+                    <span data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">02 Dec 2026</span>
+                  </td>
+                  <td class="px-gutter-md py-3.5 text-right">
+                    <a href="../add-edit-product/AddEditProduct.html" aria-label="Edit Sand Linen Double-Breasted Blazer" class="inline-flex items-center justify-center w-8 h-8 rounded text-muted hover:text-on-surface hover:bg-surface-hover">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Right Column: Category Overview + System Status -->
+        <div class="xl:col-span-4 flex flex-col gap-gutter-lg">
+
+          <!-- Section B: Category Overview -->
+          <section class="bg-surface border border-border rounded-md overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-border flex items-center justify-between">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Category Overview</h2>
+              <a href="../categories/Categories.html" class="text-primary hover:text-primary-hover">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Manage</span>
+              </a>
+            </header>
+            <ul class="divide-y divide-border-subtle">
+              <li class="px-gutter-lg py-3 flex items-center justify-between gap-2">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Ethnicwear</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">42 products</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span></span>
+              </li>
+              <li class="px-gutter-lg py-3 flex items-center justify-between gap-2">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tailored Apparel</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">36 products</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span></span>
+              </li>
+              <li class="px-gutter-lg py-3 flex items-center justify-between gap-2">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Leather &amp; Handbags</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">28 products</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span></span>
+              </li>
+              <li class="px-gutter-lg py-3 flex items-center justify-between gap-2">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Fine Jewellery</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">24 products</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Active</span></span>
+              </li>
+              <li class="px-gutter-lg py-3 flex items-center justify-between gap-2">
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Resort Footwear</p>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-muted tabular-nums">18 products</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-neutral-container text-on-neutral-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Inactive</span></span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Section D: System Status (UI Concept) -->
+          <section class="bg-surface border border-border rounded-md overflow-hidden">
+            <header class="px-gutter-lg py-gutter-md border-b border-border flex flex-col gap-2">
+              <div class="flex flex-col items-start gap-2">
+                <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">System Status</h2>
+                <div class="flex gap-1" role="group" aria-label="System status state preview">
+                  <button type="button" data-sys-state="connected" class="sys-btn px-2 py-1 rounded bg-primary-container text-on-primary-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">OK</span></button>
+                  <button type="button" data-sys-state="loading" class="sys-btn px-2 py-1 rounded bg-surface-elevated text-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Load</span></button>
+                  <button type="button" data-sys-state="disconnected" class="sys-btn px-2 py-1 rounded bg-surface-elevated text-muted"><span data-design-text-token="label-sm" class="font-label text-label-sm">Down</span></button>
+                </div>
+              </div>
+              <p data-design-text-token="body-sm" class="text-body-sm text-muted">UI concept · sample status</p>
+            </header>
+            <ul class="divide-y divide-border-subtle">
+              <li class="px-gutter-lg py-3 flex items-center justify-between">
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface">Backend API</span>
+                <span class="sys-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Connected</span></span>
+              </li>
+              <li class="px-gutter-lg py-3 flex items-center justify-between">
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface">Database Connection</span>
+                <span class="sys-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Connected</span></span>
+              </li>
+              <li class="px-gutter-lg py-3 flex items-center justify-between">
+                <span data-design-text-token="body-md" class="text-body-md text-on-surface">Public Website (veylora.in)</span>
+                <span class="sys-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Online</span></span>
+              </li>
+            </ul>
+          </section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      const toggleBtn = document.getElementById('sidebar-toggle-btn');
+      const closeBtn = document.getElementById('mobile-close-btn');
+
+      toggleBtn.addEventListener('click', function () {
+        if (window.innerWidth < 1024) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.classList.remove('hidden');
+        } else {
+          sidebar.classList.toggle('w-64');
+          sidebar.classList.toggle('w-20');
+          document.querySelectorAll('.sidebar-label').forEach(function (el) { el.classList.toggle('hidden'); });
+        }
+      });
+      function closeMobile() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      closeBtn.addEventListener('click', closeMobile);
+      backdrop.addEventListener('click', closeMobile);
+
+      const sysBtns = document.querySelectorAll('.sys-btn');
+      const sysBadges = document.querySelectorAll('.sys-badge');
+      sysBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const state = btn.getAttribute('data-sys-state');
+          sysBtns.forEach(function (b) { b.className = 'sys-btn px-2 py-1 rounded bg-surface-elevated text-muted'; });
+          btn.className = 'sys-btn px-2 py-1 rounded bg-primary-container text-on-primary-container';
+          sysBadges.forEach(function (badge, idx) {
+            if (state === 'loading') {
+              badge.className = 'sys-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container';
+              badge.querySelector('span').textContent = 'Checking...';
+            } else if (state === 'disconnected') {
+              badge.className = 'sys-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container';
+              badge.querySelector('span').textContent = 'Disconnected';
+            } else {
+              badge.className = 'sys-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container';
+              badge.querySelector('span').textContent = idx === 2 ? 'Online' : 'Connected';
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
